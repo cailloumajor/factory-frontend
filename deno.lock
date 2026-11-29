@@ -47,7 +47,7 @@
     "npm:@fontsource-variable/roboto-mono@5.3.0": "5.3.0",
     "npm:@fontsource-variable/roboto@5.3.0": "5.3.0",
     "npm:@fontsource/noto-color-emoji@5.3.2": "5.3.2",
-    "npm:@formatjs/intl-durationformat@0.13.1": "0.13.1",
+    "npm:@formatjs/intl-durationformat@0.13.2": "0.13.2",
     "npm:@happy-dom/global-registrator@21.0.4": "21.0.4",
     "npm:@mdi/js@7.4.47": "7.4.47",
     "npm:@opentelemetry/api@^1.9.0": "1.10.0",
@@ -823,21 +823,21 @@
     "@fontsource/noto-color-emoji@5.3.2": {
       "integrity": "sha512-rO15sQ45Dc28hMAMz1X1oSOWxcbqNL+CiHHJ7JPn1gmfiGIuR/QyLuHqBrXivSYHsHVTXGT/m6/DuQ42s5xQkw=="
     },
-    "@formatjs/bigdecimal@0.2.11": {
-      "integrity": "sha512-HPfzK4SCEU4K++s2GI8h3FaSqdR+F2UbFZ6X9655ZwQj6Enca41ddYyZwDu2nkDeLiBKY5pdXYHjcoAs00/vUQ=="
+    "@formatjs/bigdecimal@0.2.12": {
+      "integrity": "sha512-KSFLj/KBZfanDW3BpMytGLrZFB8gGvxbtJkB2NBkw3SW0nR8Yno2Ea2s62vCFaJ4GHfGMWDoXfBxzpfKwOfgAg=="
     },
     "@formatjs/fast-memoize@3.1.8": {
       "integrity": "sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA=="
     },
-    "@formatjs/intl-durationformat@0.13.1": {
-      "integrity": "sha512-CfXwADR6E1PYoK6WsBGE+b9/qGMeYgj2Roj7/zJJN2C5tf8PVq2qIGJLhonCk+UzZVdkl836LbPj0qMJ4rwb3w==",
+    "@formatjs/intl-durationformat@0.13.2": {
+      "integrity": "sha512-fP3mpM/8S1L9OXQPkli28xmQhZMEfg/EGub1Yw7/nYKkQqqhdX7xMFZ1QTUFC8epbhM5eIgtGmTqXZ/tNRcAuw==",
       "dependencies": [
         "@formatjs/bigdecimal",
         "@formatjs/intl-localematcher"
       ]
     },
-    "@formatjs/intl-localematcher@0.10.2": {
-      "integrity": "sha512-KvXcVOPLYRQ5s6O0MrHePLIIhkSUm5bZbsEHGmKI3xXoy7hvGxUoagaobAIi8/hc9YabgHvLDFeeqbrjPNIKwg==",
+    "@formatjs/intl-localematcher@0.10.3": {
+      "integrity": "sha512-qHGNMjYbewa1uteT7VFPot2+q9glcBMVRQhmQNXgNYia35Arzln7vJ4Zyj6ktm6POzRc3SW/CTAhhSnMQSFvJg==",
       "dependencies": [
         "@formatjs/fast-memoize"
       ]
@@ -1991,7 +1991,7 @@
       "npm:@fontsource-variable/roboto-mono@5.3.0",
       "npm:@fontsource-variable/roboto@5.3.0",
       "npm:@fontsource/noto-color-emoji@5.3.2",
-      "npm:@formatjs/intl-durationformat@0.13.1",
+      "npm:@formatjs/intl-durationformat@0.13.2",
       "npm:@happy-dom/global-registrator@21.0.4",
       "npm:@mdi/js@7.4.47",
       "npm:@preact/signals@2.11.4",
