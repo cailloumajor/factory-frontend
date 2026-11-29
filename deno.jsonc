@@ -65,6 +65,7 @@
     "@std/http": "jsr:@std/http@1.1.4",
     "@std/path": "jsr:@std/path@1.1.6",
     "@std/testing": "jsr:@std/testing@1.0.21", // dev
+    "@tabler/flags-preact": "npm:@tabler/flags-preact@0.1.1",
     "@tailwindcss/vite": "npm:@tailwindcss/vite@4.3.5",
     "@testing-library/preact": "npm:@testing-library/preact@3.2.6", // dev
     "@types/morgan": "npm:@types/morgan@1.9.10", // dev
