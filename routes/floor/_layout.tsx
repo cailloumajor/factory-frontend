@@ -1,12 +1,20 @@
-import { mdiDataMatrixScan, mdiHome, mdiMenuClose, mdiMenuOpen } from "@mdi/js"
+import { mdiChevronDown, mdiDataMatrixScan, mdiHome, mdiMenuClose, mdiMenuOpen } from "@mdi/js"
 import { getCookies } from "@std/http/cookie"
+import { Flag, type FlagName } from "@tabler/flags-preact"
 
 import { Icon } from "@/components/Icon.tsx"
+import { type Language, supportedLanguages } from "@/utils/i18n.ts"
 import { define } from "@/utils/state.ts"
 
 import { BadgeListener } from "./(_islands)/BadgeListener.tsx"
 import { Clock } from "./(_islands)/Clock.tsx"
+import { LanguageAnchor } from "./(_islands)/LanguageAnchor.tsx"
 import { SideBarToggle } from "./(_islands)/SideBarToggle.tsx"
+
+const flagByLanguage = {
+  en: "gb",
+  fr: "fr",
+} satisfies Record<Language, FlagName>
 
 /** An element of the sidebar menu. */
 type MenuElement = {
@@ -35,12 +43,16 @@ export default define.layout(({ Component, req, state }) => {
     },
   ]
 
+  const langName = new Intl.DisplayNames(state.language, { type: "language", fallback: "code" })
+  const currentLang = supportedLanguages.find((lang) => lang === state.language)
+  const currentLangFlagName = currentLang !== undefined ? flagByLanguage[currentLang] : "unknown"
+
   return (
     <div class="drawer drawer-open group/drawer">
       <SideBarToggle id="app-drawer" class="drawer-toggle" checked={drawerOpen} />
 
       <div class="drawer-content flex flex-col min-h-screen">
-        <header class="navbar gap-3 bg-linear-45 from-primary to-secondary min-h-0 shadow-md text-white">
+        <header class="navbar gap-3 bg-linear-45 from-primary to-secondary min-h-0">
           <label
             for="app-drawer"
             aria-label="toggle sidebar"
@@ -57,11 +69,44 @@ export default define.layout(({ Component, req, state }) => {
           </label>
           <a href="/" class="navbar-start">
             <img src="/logo.svg" width="29" height="33" />
-            <span class="font-brand text-3xl leading-none font-bold ml-2">
+            <span class="font-brand text-white text-3xl leading-none font-bold ml-2">
               {state.appConfig.productName}
             </span>
           </a>
-          <div class="navbar-end">
+          <div class="navbar-end gap-2">
+            {/* Language selector */}
+            <div class="dropdown dropdown-end">
+              <div
+                tabindex={0}
+                role="button"
+                aria-label={state.t(($) => $.changeLang, { currentLang: state.language })}
+                class="btn btn-sm btn-secondary btn-ghost text-white px-1"
+              >
+                <Flag name={currentLangFlagName} />
+                <Icon iconSvg={mdiChevronDown} class="size-4" />
+              </div>
+              <ul
+                tabindex={-1}
+                class="dropdown-content menu bg-base-200 rounded-box shadow-md mt-1"
+              >
+                {supportedLanguages.filter((lang) => lang !== state.language).map((lang) => (
+                  <li key={lang}>
+                    <LanguageAnchor
+                      langCode={lang}
+                      flagName={flagByLanguage[lang]}
+                      langName={langName.of(lang)}
+                    />
+                  </li>
+                ))}
+                <li key="automatic">
+                  <LanguageAnchor
+                    langCode={null}
+                    flagName="unknown"
+                    langName={state.t(($) => $.auto)}
+                  />
+                </li>
+              </ul>
+            </div>
             <img src="/logo-company.png" width="57" height="33" />
           </div>
         </header>
@@ -79,7 +124,7 @@ export default define.layout(({ Component, req, state }) => {
       <div class="drawer-side is-drawer-close:overflow-visible">
         <ul class="menu menu-lg floor-menu bg-base-200 min-h-full gap-1 font-medium is-drawer-open:w-60">
           {menuElements.map((el) => (
-            <li>
+            <li key={el.path}>
               <a
                 href={el.path}
                 aria-label={el.name}

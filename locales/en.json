@@ -1,4 +1,6 @@
 {
+  "changeLang": "Change language (current language: {{currentLang}})",
+  "auto": "automatic",
   "floorMenu": {
     "home": "Home",
     "traceability": "Traceability"

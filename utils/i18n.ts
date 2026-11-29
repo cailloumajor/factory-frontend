@@ -16,9 +16,9 @@ const resources = {
   },
 } as const
 
-type Language = keyof typeof resources
+export type Language = keyof typeof resources
 
-const supportedLanguages = Object.keys(resources) as Language[]
+export const supportedLanguages = Object.keys(resources) as Language[]
 
 const defaultLanguage: Language = "en"
 

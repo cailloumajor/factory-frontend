@@ -62,6 +62,7 @@
     "npm:@preact/signals@^2.5.1": "2.11.4_preact@10.29.8_preact-render-to-string@6.8.3",
     "npm:@prefresh/vite@^2.4.8": "2.4.12_preact@10.29.8_vite@7.3.8_preact-render-to-string@6.8.3",
     "npm:@remix-run/node-fetch-server@0.12": "0.12.0",
+    "npm:@tabler/flags-preact@0.1.1": "0.1.1_preact@10.29.8",
     "npm:@tailwindcss/vite@4.3.5": "4.3.5_vite@7.3.8",
     "npm:@testing-library/preact@3.2.6": "3.2.6_preact@10.29.8_preact-render-to-string@6.8.3",
     "npm:@types/babel__core@^7.20.5": "7.20.5",
@@ -1140,6 +1141,12 @@
         "type-detect@4.1.0"
       ]
     },
+    "@tabler/flags-preact@0.1.1_preact@10.29.8": {
+      "integrity": "sha512-6IZZKCnHrZiWbCKBrABDyaZctdBKkeeoOFIQfUaQ9FCiFYD9pmj011yG3+tSETbM27JqtlRsd1nMOupZ6CSXNg==",
+      "dependencies": [
+        "preact"
+      ]
+    },
     "@tailwindcss/node@4.3.5": {
       "integrity": "sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g==",
       "dependencies": [
@@ -2021,6 +2028,7 @@
       "npm:@happy-dom/global-registrator@21.0.4",
       "npm:@mdi/js@7.4.47",
       "npm:@preact/signals@2.11.4",
+      "npm:@tabler/flags-preact@0.1.1",
       "npm:@tailwindcss/vite@4.3.5",
       "npm:@testing-library/preact@3.2.6",
       "npm:@types/morgan@1.9.10",
