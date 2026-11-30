@@ -1,4 +1,5 @@
 import { mdiChevronDown, mdiDataMatrixScan, mdiHome, mdiMenuClose, mdiMenuOpen } from "@mdi/js"
+import { signal } from "@preact/signals"
 import { getCookies } from "@std/http/cookie"
 import { Flag, type FlagName } from "@tabler/flags-preact"
 
@@ -6,9 +7,10 @@ import { Icon } from "@/components/Icon.tsx"
 import { type Language, supportedLanguages } from "@/utils/i18n.ts"
 import { define } from "@/utils/state.ts"
 
-import { BadgeListener } from "./(_islands)/BadgeListener.tsx"
+import { Alert } from "@/islands/Alert.tsx"
 import { Clock } from "./(_islands)/Clock.tsx"
 import { LanguageAnchor } from "./(_islands)/LanguageAnchor.tsx"
+import { ScanListener } from "./(_islands)/ScanListener.tsx"
 import { SideBarToggle } from "./(_islands)/SideBarToggle.tsx"
 
 const flagByLanguage = {
@@ -46,6 +48,8 @@ export default define.layout(({ Component, req, state }) => {
   const langName = new Intl.DisplayNames(state.language, { type: "language", fallback: "code" })
   const currentLang = supportedLanguages.find((lang) => lang === state.language)
   const currentLangFlagName = currentLang !== undefined ? flagByLanguage[currentLang] : "unknown"
+
+  const scanError = signal("")
 
   return (
     <div class="drawer drawer-open group/drawer">
@@ -113,10 +117,14 @@ export default define.layout(({ Component, req, state }) => {
 
         <main class="grow">
           <Component />
+
+          <div class="toast bottom-10">
+            <Alert context="Code scanning" errorText={scanError} />
+          </div>
         </main>
 
-        <footer class="footer footer-horizontal bg-base-300 shadow-md px-1">
-          <BadgeListener />
+        <footer class="footer footer-horizontal bg-base-300 shadow-md items-center px-1">
+          <ScanListener errorText={scanError} class="size-5" />
           <Clock class="justify-self-end text-base" refreshMillis={5000} />
         </footer>
       </div>
