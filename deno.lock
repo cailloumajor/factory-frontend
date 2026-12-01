@@ -76,6 +76,7 @@
     "npm:esbuild@~0.25.5": "0.25.12",
     "npm:i18next-http-middleware@3.11.1": "3.11.1",
     "npm:i18next@27.2.10": "27.2.10",
+    "npm:ky@2.2.0": "2.2.0",
     "npm:morgan@1.12.1": "1.12.1",
     "npm:preact-render-to-string@^6.6.3": "6.8.3_preact@10.29.8",
     "npm:preact@10.29.8": "10.29.8_preact-render-to-string@6.8.3",
@@ -1625,6 +1626,9 @@
       "integrity": "sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg==",
       "bin": true
     },
+    "ky@2.2.0": {
+      "integrity": "sha512-4+B63kyZt+Y8snQiUGydK1vgY9xYQJZEh9K/nIAIEts+gYJzy1EiAw3BbK8xpWRuWUpN70SNCMjqRGTm75xxIA=="
+    },
     "lightningcss-android-arm64@1.33.0": {
       "integrity": "sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==",
       "os": ["android"],
@@ -2038,6 +2042,7 @@
       "npm:daisyui@5.8.3",
       "npm:i18next-http-middleware@3.11.1",
       "npm:i18next@27.2.10",
+      "npm:ky@2.2.0",
       "npm:morgan@1.12.1",
       "npm:preact@10.29.8",
       "npm:puppeteer@25.19.0",

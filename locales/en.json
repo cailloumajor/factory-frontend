@@ -1,6 +1,9 @@
 {
   "changeLang": "Change language (current language: {{currentLang}})",
   "auto": "automatic",
+  "waitBadge": "Waiting for badge…",
+  "logout": "Logout",
+  "ssoConnect": "SSO connection",
   "floorMenu": {
     "home": "Home",
     "traceability": "Traceability"

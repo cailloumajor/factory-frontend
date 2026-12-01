@@ -5,6 +5,7 @@ import type { HTMLAttributes } from "preact"
 import { useEffect } from "preact/hooks"
 
 import { Icon } from "@/components/Icon.tsx"
+import { loginWithBadge, type User } from "@/utils/auth.ts"
 import { classify, initialScanState, step } from "@/utils/scanner.ts"
 
 function isEditable(el: EventTarget | null): boolean {
@@ -17,8 +18,12 @@ function isEditable(el: EventTarget | null): boolean {
 }
 
 interface ScanListenerProps extends HTMLAttributes<SVGSVGElement> {
-  /** The error text to be displayed, if any. */
-  errorText: Signal<string>
+  /** The scanning error text to be displayed, if any. */
+  scanErrorText: Signal<string>
+  /** The authentication error text. */
+  authErrorText: Signal<string>
+  /** The logged user, updated on badge scan. */
+  user: Signal<User | null>
 }
 
 /**
@@ -68,14 +73,14 @@ export function ScanListener(props: ScanListenerProps) {
 
     const endTransient = () => {
       transient = false
-      props.errorText.value = ""
+      props.scanErrorText.value = ""
       showBase()
     }
 
     /** Shows a transient status, replacing the previous one, then returns to the durable status. */
     const showTransient = (setStatus: () => void, durationMillis: number) => {
       clearTimeout(resetTimer)
-      props.errorText.value = ""
+      props.scanErrorText.value = ""
       transient = true
       setStatus()
       resetTimer = setTimeout(endTransient, durationMillis)
@@ -110,11 +115,15 @@ export function ScanListener(props: ScanListenerProps) {
         showTransient(setScanOk, 1000)
       } else if (result.raw.length >= 8) {
         showTransient(setError, 4000)
-        props.errorText.value = `Unknown scanned code: ${result.raw}`
+        props.scanErrorText.value = `Unknown scanned code: ${result.raw}`
       }
 
       if (scanned?.kind === "badge") {
-        // TODO
+        loginWithBadge(scanned.uid).then((badgeUser) => {
+          props.user.value = badgeUser
+        }).catch((err) => {
+          props.authErrorText.value = String(err)
+        })
       }
       if (scanned?.kind === "part") {
         // TODO
@@ -139,7 +148,7 @@ export function ScanListener(props: ScanListenerProps) {
       removeEventListener("focusin", onFocusIn, { capture: true })
       removeEventListener("focusout", onFocusOut, { capture: true })
       clearTimeout(resetTimer)
-      props.errorText.value = ""
+      props.scanErrorText.value = ""
       setPaused()
     }
   }, [])
