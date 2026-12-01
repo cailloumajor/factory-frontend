@@ -9,6 +9,7 @@ import { useEffect } from "preact/hooks"
 import { type Signal, useComputed, useSignal } from "@preact/signals"
 
 import { usePreferredLanguages } from "@/hooks/usePreferredLanguages.ts"
+import { poll, pollingHttp } from "@/utils/polling.ts"
 
 import type { DashboardConfig } from "./ConfigSync.tsx"
 import type { MachineData } from "./MachineDataLink.tsx"
@@ -102,42 +103,21 @@ export function Metrics(props: MetricsProps) {
   })
   const performanceLoading = useComputed(() => !!props.performanceError.value)
 
-  useEffect(() => {
-    const abort = new AbortController()
-    let timeoutHandle: number
-
-    function updatePerformance() {
-      fetch(props.performanceApiUrl, {
-        headers: {
-          "Client-Timezone": Intl.DateTimeFormat().resolvedOptions().timeZone,
-        },
-        signal: AbortSignal.any([abort.signal, AbortSignal.timeout(1000)]),
-      })
-        .then((resp) => {
-          if (!resp.ok) {
-            throw new Error(`HTTP error, status: ${resp.status} ${resp.statusText}`)
-          }
-          return resp.json()
-        })
-        .then((val) => {
-          performance.value = val
-          props.performanceError.value = ""
-        })
-        .catch((err) => {
-          props.performanceError.value = String(err)
-        })
-        .finally(() => {
-          timeoutHandle = +setTimeout(updatePerformance, props.performanceRefreshMillis)
-        })
-    }
-
-    updatePerformance()
-
-    return () => {
-      clearTimeout(timeoutHandle)
-      abort.abort()
-    }
-  }, [])
+  useEffect(() =>
+    poll(async (signal) => {
+      try {
+        performance.value = await pollingHttp.get(props.performanceApiUrl, {
+          headers: {
+            "Client-Timezone": Intl.DateTimeFormat().resolvedOptions().timeZone,
+          },
+          signal,
+          timeout: 1000,
+        }).json<number>()
+        props.performanceError.value = ""
+      } catch (err) {
+        props.performanceError.value = String(err)
+      }
+    }, props.performanceRefreshMillis), [])
 
   return (
     <div class="grid grid-cols-3 gap-x-[5vw] gap-y-[3vh] pb-[2vh] justify-items-center">

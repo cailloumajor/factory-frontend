@@ -61,7 +61,10 @@ Deno.test("shows HTTP status error", async () => {
   const { getByTestId } = render(<Wrapper />)
 
   await waitFor(() => {
-    assertEquals(getByTestId("error-text").innerText, "HTTP error, status: 464 dummy status")
+    assertEquals(
+      getByTestId("error-text").innerText,
+      "Request failed with status code 464 dummy status: GET http://testing.com/fake-api-url",
+    )
   })
 })
 
@@ -124,17 +127,17 @@ Deno.test("delays the updates if it takes time", async () => {
 
   const resetButton = getByTestId("reset-title-btn")
 
-  fakeTime.tick(5001)
+  await fakeTime.tickAsync(5001)
   await findByText("Attempt #1")
-  fakeTime.tick(10001)
+  await fakeTime.tickAsync(10001)
   fireEvent.click(resetButton)
   await findByText("initial title")
-  fakeTime.tick(5001)
+  await fakeTime.tickAsync(5001)
   await findByText("Attempt #2")
-  fakeTime.tick(10001)
+  await fakeTime.tickAsync(10001)
   fireEvent.click(resetButton)
   await findByText("initial title")
-  fakeTime.tick(5001)
+  await fakeTime.tickAsync(5001)
   await findByText("Attempt #3")
 })
 

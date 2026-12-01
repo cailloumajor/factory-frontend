@@ -1,6 +1,9 @@
 import { type Signal, signal } from "@preact/signals"
+import { SchemaValidationError } from "ky"
 import { useEffect } from "preact/hooks"
 import * as z from "zod"
+
+import { poll, pollingHttp } from "@/utils/polling.ts"
 
 export interface DashboardConfig {
   title: Signal<string>
@@ -43,46 +46,24 @@ interface ConfigSyncProps {
  * If an error occurs, renders an alert.
  */
 export function ConfigSync(props: ConfigSyncProps) {
-  useEffect(() => {
-    const abort = new AbortController()
-    let timeoutHandle: number
-
-    function updateConfig() {
-      fetch(props.apiUrl, { signal: abort.signal })
-        .then((resp) => {
-          if (!resp.ok) {
-            throw new Error(`HTTP error, status: ${resp.status} ${resp.statusText}`)
-          }
-          return resp.json()
-        })
-        .then((config) => configSchema.safeParseAsync(config))
-        .then((result) => {
-          if (result.success) {
-            for (const k of configKeys) {
-              props.config[k].value = result.data[k]
-            }
-            props.errorText.value = ""
-          } else {
-            // deno-lint-ignore no-console -- console is used by purpose
-            console.error(z.prettifyError(result.error))
-            throw new Error("Configuration format error (see console)")
-          }
-        })
-        .catch(({ message }) => {
-          props.errorText.value = String(message)
-        })
-        .finally(() => {
-          timeoutHandle = +setTimeout(updateConfig, props.refreshMillis)
-        })
-    }
-
-    updateConfig()
-
-    return () => {
-      clearTimeout(timeoutHandle)
-      abort.abort()
-    }
-  }, [])
+  useEffect(() =>
+    poll(async (signal) => {
+      try {
+        const config = await pollingHttp.get(props.apiUrl, { signal }).json(configSchema)
+        for (const k of configKeys) {
+          props.config[k].value = config[k]
+        }
+        props.errorText.value = ""
+      } catch (err) {
+        if (err instanceof SchemaValidationError) {
+          // deno-lint-ignore no-console -- console is used by purpose
+          console.error(z.prettifyError(err))
+          props.errorText.value = "Configuration format error (see console)"
+        } else {
+          props.errorText.value = err instanceof Error ? err.message : String(err)
+        }
+      }
+    }, props.refreshMillis), [])
 
   return null
 }

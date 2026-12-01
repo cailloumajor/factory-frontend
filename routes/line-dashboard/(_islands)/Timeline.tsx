@@ -4,6 +4,8 @@ import { debounce } from "@std/async"
 import { clsx } from "clsx"
 import { useEffect, useRef } from "preact/hooks"
 
+import { poll, pollingHttp } from "@/utils/polling.ts"
+
 /** Utilities used by this module, exported to allow mocking for tests. */
 export const moduleUtils = {
   newTimeline(...args: ConstructorParameters<typeof Timeline>) {
@@ -64,31 +66,18 @@ export function TimelineDisplay(props: TimelineProps) {
     )
 
     const abort = new AbortController()
-    let timeoutHandle: number
 
-    function fetchTimelineData() {
-      fetch(props.apiUrl, { signal: abort.signal })
-        .then((resp) => {
-          if (!resp.ok) {
-            throw new Error(`HTTP error, status: ${resp.status} ${resp.statusText}`)
-          }
-          return resp.arrayBuffer()
-        })
-        .then((buf) => {
-          timeline.setData(new Uint8Array(buf))
-          setDataSuccess.value = true
-          drawTimeline()
-        })
-        .catch((err) => {
-          setDataSuccess.value = false
-          props.errorText.value = String(err)
-        })
-        .finally(() => {
-          timeoutHandle = +setTimeout(fetchTimelineData, props.refreshMillis)
-        })
-    }
-
-    fetchTimelineData()
+    const stopPolling = poll(async (signal) => {
+      try {
+        const buf = await pollingHttp.get(props.apiUrl, { signal }).arrayBuffer()
+        timeline.setData(new Uint8Array(buf))
+        setDataSuccess.value = true
+        drawTimeline()
+      } catch (err) {
+        setDataSuccess.value = false
+        props.errorText.value = String(err)
+      }
+    }, props.refreshMillis)
 
     function drawTimeline() {
       if (!setDataSuccess.value) {
@@ -134,7 +123,7 @@ export function TimelineDisplay(props: TimelineProps) {
     return () => {
       resizeObserver.disconnect()
       onResize.clear()
-      clearTimeout(timeoutHandle)
+      stopPolling()
       abort.abort()
       timeline.free()
     }

@@ -89,7 +89,7 @@ Deno.test("shows HTTP error", async () => {
 
   const { findByText, getByLabelText } = render(<Wrapper />)
 
-  await findByText(/HTTP error, status: 500/)
+  await findByText(/HTTPError: Request failed with status code 500/)
 
   assert(getByLabelText("status timeline").classList.contains("skeleton"))
 })
