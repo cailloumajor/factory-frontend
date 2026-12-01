@@ -100,7 +100,8 @@ Deno.test("shows skeleton and alert if performance fetching fails", async (t) =>
 
         return skeletons.length === 1 &&
           alert?.innerText ===
-            "Performance\nError: HTTP error, status: 500 Internal Server Error"
+            "Performance\nHTTPError: Request failed with status code 500 Internal Server Error: " +
+              "GET http://127.0.0.1:8080/backend/performance/e2e-tests"
       },
       { polling: "mutation" },
     )
@@ -139,7 +140,8 @@ Deno.test("shows skeleton and alert if configuration fetching fails", async (t) 
 
         return skeletons.length === 1 &&
           alert?.innerText ===
-            "Dashboard config\nHTTP error, status: 500 Internal Server Error"
+            "Dashboard config\nRequest failed with status code 500 Internal Server Error: " +
+              "GET http://127.0.0.1:8080/backend/dashboard-config/e2e-tests"
       },
       { polling: "mutation" },
     )
@@ -300,7 +302,9 @@ Deno.test("shows skeleton and alert if timeline fetching fails", async (t) => {
         const alert = document.querySelector<HTMLElement>(".alert.alert-error:not(.hidden)")
 
         return skeleton &&
-          alert?.innerText === "Timeline\nError: HTTP error, status: 500 Internal Server Error"
+          alert?.innerText ===
+            "Timeline\nHTTPError: Request failed with status code 500 Internal Server Error: " +
+              "GET http://127.0.0.1:8080/backend/timeline/e2e-tests"
       },
       { polling: "mutation" },
     )

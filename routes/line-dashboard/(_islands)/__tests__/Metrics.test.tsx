@@ -1,5 +1,5 @@
 import { signal, useSignal } from "@preact/signals"
-import { assertEquals } from "@std/assert"
+import { assertEquals, assertInstanceOf } from "@std/assert"
 import { FakeTime } from "@std/testing/time"
 import { render, waitFor } from "@testing-library/preact"
 import sinon from "sinon"
@@ -362,16 +362,13 @@ Deno.test("renders and updates the performance metric", async () => {
     assertEquals(performanceColorEl.innerText, "text-success")
   })
 
-  sinon.assert.alwaysCalledWithMatch(
-    fakeFetch,
-    "/fake-performance-api",
-    sinon.match({
-      headers: sinon.match({
-        // This is the value implemented by `happy-dom`.
-        "Client-Timezone": "UTC",
-      }),
-    }),
-  )
+  sinon.assert.callCount(fakeFetch, 3)
+  for (const [request] of fakeFetch.args) {
+    assertInstanceOf(request, Request)
+    assertEquals(new URL(request.url).pathname, "/fake-performance-api")
+    // This is the value implemented by `happy-dom`.
+    assertEquals(request.headers.get("Client-Timezone"), "UTC")
+  }
 })
 
 Deno.test("applies loading state to performance metric on fetch error", async () => {
