@@ -4,6 +4,7 @@ import { getCookies } from "@std/http/cookie"
 import { Flag, type FlagName } from "@tabler/flags-preact"
 
 import { Icon } from "@/components/Icon.tsx"
+import type { User as AuthUser } from "@/utils/auth.ts"
 import { type Language, supportedLanguages } from "@/utils/i18n.ts"
 import { define } from "@/utils/state.ts"
 
@@ -12,6 +13,7 @@ import { Clock } from "./(_islands)/Clock.tsx"
 import { LanguageAnchor } from "./(_islands)/LanguageAnchor.tsx"
 import { ScanListener } from "./(_islands)/ScanListener.tsx"
 import { SideBarToggle } from "./(_islands)/SideBarToggle.tsx"
+import { User } from "./(_islands)/User.tsx"
 
 const flagByLanguage = {
   en: "gb",
@@ -44,6 +46,10 @@ export default define.layout(({ Component, req, state }) => {
       path: "/floor/traceability",
     },
   ]
+
+  // Authentication state, created per request to avoid sharing it between users.
+  const user = signal<AuthUser | null>(null)
+  const authError = signal("")
 
   const langName = new Intl.DisplayNames(state.language, { type: "language", fallback: "code" })
   const currentLang = supportedLanguages.find((lang) => lang === state.language)
@@ -78,6 +84,15 @@ export default define.layout(({ Component, req, state }) => {
             </span>
           </a>
           <div class="navbar-end gap-2">
+            {/* User authentication */}
+            <User
+              waitBadgeText={state.t(($) => $.waitBadge)}
+              logoutText={state.t(($) => $.logout)}
+              ssoConnectText={state.t(($) => $.ssoConnect)}
+              errorText={authError}
+              user={user}
+              class="text-white btn-secondary"
+            />
             {/* Language selector */}
             <div class="dropdown dropdown-end">
               <div
@@ -119,12 +134,18 @@ export default define.layout(({ Component, req, state }) => {
           <Component />
 
           <div class="toast bottom-10">
+            <Alert context="Authentication" errorText={authError} autoHideMillis={4000} />
             <Alert context="Code scanning" errorText={scanError} />
           </div>
         </main>
 
         <footer class="footer footer-horizontal bg-base-300 shadow-md items-center px-1">
-          <ScanListener errorText={scanError} class="size-5" />
+          <ScanListener
+            scanErrorText={scanError}
+            authErrorText={authError}
+            user={user}
+            class="size-5"
+          />
           <Clock class="justify-self-end text-base" refreshMillis={5000} />
         </footer>
       </div>

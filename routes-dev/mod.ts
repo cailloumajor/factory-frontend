@@ -6,6 +6,38 @@ import type { State } from "@/utils/state.ts"
 import timelineData from "./timeline_data.bin?url&inline"
 
 export function devRoutes(app: App<State>) {
+  app.get("/api/auth/me", () => {
+    return new Response(null, { status: 401 })
+  })
+
+  app.get("/api/auth/sso", () => {
+    if (faker.datatype.boolean(0.4)) {
+      return new Response(null, { status: 403 })
+    }
+
+    return Response.json({
+      name: `${faker.person.firstName()} ${faker.person.lastName()}`,
+      roles: [],
+      method: "sso",
+    })
+  })
+
+  app.post("/api/auth/badge", () => {
+    if (faker.datatype.boolean(0.3)) {
+      return new Response(null, { status: 403 })
+    }
+
+    return Response.json({
+      name: `${faker.person.firstName()} ${faker.person.lastName()}`,
+      roles: [],
+      method: "badge",
+    })
+  })
+
+  app.post("/api/auth/logout", () => {
+    return new Response()
+  })
+
   app.get("/dev-dashboard-config/:id", ({ json, params }) => {
     if (faker.datatype.boolean(0.4)) {
       return json(false)

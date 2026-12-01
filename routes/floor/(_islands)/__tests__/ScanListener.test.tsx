@@ -51,7 +51,16 @@ function scan(sequence: string, { start = 1000, ...options }: ScanOptions = {}) 
 function setup() {
   const clock = sinon.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] })
   const errorText = signal("")
-  const { container, unmount } = render(<ScanListener errorText={errorText} class="size-5" />)
+  const authErrorText = signal("")
+  const user = signal(null)
+  const { container, unmount } = render(
+    <ScanListener
+      scanErrorText={errorText}
+      authErrorText={authErrorText}
+      user={user}
+      class="size-5"
+    />,
+  )
 
   /** Returns the displayed icon, and its color class. */
   const status = () => {
