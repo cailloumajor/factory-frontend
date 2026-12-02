@@ -20,7 +20,7 @@ async function centrifugoPublish(data: PubData) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "X-API-Key": "dc1e276a-9eb5-4950-a8bc-c13fe848154a",
+      "X-API-Key": "dc1e276a-9eb5-4950-a8bc-c13fe848154a", // betterleaks:allow
     },
     body: JSON.stringify(payload),
   })

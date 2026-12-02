@@ -18,7 +18,6 @@ tombi = "latest"
 typos = "latest"
 
 [env]
-BETTERLEAKS_CONFIG = "{{ config_root }}/.betterleaks.toml"
 DENO_NO_UPDATE_CHECK = "1"
 
 [tasks.lint]

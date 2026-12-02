@@ -9,7 +9,7 @@ level = "debug"
 enabled = true
 
 [http_api]
-key = "dc1e276a-9eb5-4950-a8bc-c13fe848154a"
+key = "dc1e276a-9eb5-4950-a8bc-c13fe848154a"  # betterleaks:allow
 
 [sse]
 enabled = true
