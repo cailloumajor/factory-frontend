@@ -79,7 +79,7 @@
     "ky": "npm:ky@2.2.0",
     "morgan": "npm:morgan@1.12.1", // dev
     "preact": "npm:preact@10.29.8",
-    "puppeteer": "npm:puppeteer@25.19.0", // dev
+    "puppeteer": "npm:puppeteer@26.0.0", // dev
     "sinon": "npm:sinon@22.1.0", // dev
     "tailwindcss": "npm:tailwindcss@4.3.5",
     "vite": "npm:vite@7.3.8",

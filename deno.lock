@@ -82,7 +82,7 @@
     "npm:preact@10.29.8": "10.29.8_preact-render-to-string@6.8.3",
     "npm:preact@^10.28.2": "10.29.8_preact-render-to-string@6.8.3",
     "npm:preact@^10.29.1": "10.29.8_preact-render-to-string@6.8.3",
-    "npm:puppeteer@25.19.0": "25.19.0",
+    "npm:puppeteer@26.0.0": "26.0.0",
     "npm:rollup@^4.55.1": "4.69.2",
     "npm:sinon@22.1.0": "22.1.0",
     "npm:tailwindcss@4.3.5": "4.3.5",
@@ -975,8 +975,8 @@
     "@protobufjs/utf8@1.1.2": {
       "integrity": "sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug=="
     },
-    "@puppeteer/browsers@3.3.0": {
-      "integrity": "sha512-ZiOVHQ5KmsinwZJMwRc/a3xsGHbi9dRuAyf2gq4i9J5vRaI4r7SSIaJUniF1JVClG+qNoVdtBBWfL08N9Oib6g==",
+    "@puppeteer/browsers@3.3.1": {
+      "integrity": "sha512-uPUGYSnpCmCbCgY+eGXeneCDeLmNOjNxeyyXhxPyYRg/E6ZKQqsNDB+njfrtFqRuv3I/n/Gt1xNc+yeqatR3Xw==",
       "dependencies": [
         "modern-tar",
         "yargs"
@@ -1820,8 +1820,8 @@
       ],
       "scripts": true
     },
-    "puppeteer-core@25.19.0": {
-      "integrity": "sha512-F4pw8kpSczJS3TCHBw7/qskDxv4cMj09oOv7BwhHGYOerxLF1Sk2t4tpWlLvy6Vx/mM6TuqkDj4j0j3PRN1FiA==",
+    "puppeteer-core@26.0.0": {
+      "integrity": "sha512-GNnGKv4g7uXepoXMsQGt8ghgongs9MKF/lzN5RDlbpEY0IOY9G46NfHZmw1IcEUyB9ufeAZh+PZ6NdvJkHzvBQ==",
       "dependencies": [
         "@puppeteer/browsers",
         "chromium-bidi",
@@ -1831,8 +1831,8 @@
         "ws"
       ]
     },
-    "puppeteer@25.19.0": {
-      "integrity": "sha512-38yJg6bAi6TOfQr/UTKllIVfm5zMWxBzURETCF3mzSylKQr9yUMyLz7YMl2yJCgfkJfhRl+j0qeKtm++X4J68w==",
+    "puppeteer@26.0.0": {
+      "integrity": "sha512-68uLqSYpk1DZ2sSjmlrmnPIACEbyRYSyuKOhl0pCFXcR49wZ5YzaAHBdBnUMwOGj4JBQZcuzWg0+Xz9MLy5F0w==",
       "dependencies": [
         "@puppeteer/browsers",
         "chromium-bidi",
@@ -2045,7 +2045,7 @@
       "npm:ky@2.2.0",
       "npm:morgan@1.12.1",
       "npm:preact@10.29.8",
-      "npm:puppeteer@25.19.0",
+      "npm:puppeteer@26.0.0",
       "npm:sinon@22.1.0",
       "npm:tailwindcss@4.3.5",
       "npm:vite@7.3.8",
