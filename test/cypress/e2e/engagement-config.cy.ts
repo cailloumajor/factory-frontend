@@ -17,6 +17,8 @@ describe("Engagement configuration", () => {
     cy.dataCy("cycle-time-input").eq(1).type("{selectAll}20.2")
     cy.dataCy("efficiency-input").eq(0).type("{selectAll}30.3")
     cy.dataCy("efficiency-input").eq(1).type("{selectAll}40.4")
+    cy.dataCy("week-objective-input").eq(0).type("{selectAll}1000")
+    cy.dataCy("week-objective-input").eq(1).type("{selectAll}2000")
     cy.dataCy("save-button").click()
 
     const falseArray = new Array(21).fill(false)
@@ -29,6 +31,7 @@ describe("Engagement configuration", () => {
             shiftEngaged: falseArray,
             targetCycleTime: 10.1,
             targetEfficiency: 0.303,
+            weekObjective: 1000,
           },
         ],
         [
@@ -37,6 +40,7 @@ describe("Engagement configuration", () => {
             shiftEngaged: falseArray,
             targetCycleTime: 20.2,
             targetEfficiency: 0.404,
+            weekObjective: 2000,
           },
         ],
       ])

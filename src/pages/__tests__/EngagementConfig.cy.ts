@@ -40,6 +40,7 @@ describe("EngagementConfig", () => {
         shiftEngaged: [true, false],
         targetCycleTime: 60,
         targetEfficiency: 1,
+        weekObjective: 1500,
       })
   })
 
@@ -174,6 +175,7 @@ describe("EngagementConfig", () => {
           })(),
           targetCycleTime: 12.3,
           targetEfficiency: 0.456,
+          weekObjective: 1234,
         })
         .onSecondCall()
         .resolves({
@@ -186,6 +188,7 @@ describe("EngagementConfig", () => {
           })(),
           targetCycleTime: 34.5,
           targetEfficiency: 0.678,
+          weekObjective: 5678,
         })
     })
 
@@ -201,6 +204,10 @@ describe("EngagementConfig", () => {
     cy.dataCy("efficiency-input").should(($elems) => {
       expect($elems[0]).to.have.value("45.6")
       expect($elems[1]).to.have.value("67.8")
+    })
+    cy.dataCy("week-objective-input").should(($elems) => {
+      expect($elems[0]).to.have.value("1234")
+      expect($elems[1]).to.have.value("5678")
     })
 
     cy.dataCy("engagement-row-title")
@@ -296,6 +303,28 @@ describe("EngagementConfig", () => {
     cy.dataCy("save-button").should("not.have.class", "disabled")
   })
 
+  it("disables the save button if week objective is invalid", () => {
+    mountComponent()
+
+    cy.dataCy("save-button").should("not.have.class", "disabled")
+
+    cy.dataCy("week-objective-input")
+      .invoke("first")
+      .as("first-week-objective-input")
+
+    cy.get("@first-week-objective-input").type("{selectAll}")
+    cy.get("@first-week-objective-input").type("12.5")
+    cy.dataCy("save-button").should("have.class", "disabled")
+
+    cy.get("@first-week-objective-input").type("{selectAll}")
+    cy.get("@first-week-objective-input").type("-1")
+    cy.dataCy("save-button").should("have.class", "disabled")
+
+    cy.get("@first-week-objective-input").type("{selectAll}")
+    cy.get("@first-week-objective-input").type("2000")
+    cy.dataCy("save-button").should("not.have.class", "disabled")
+  })
+
   it("checks and unchecks all with buttons", () => {
     mountComponent()
 
@@ -349,6 +378,7 @@ describe("EngagementConfig", () => {
             shiftEngaged: [true, false],
             targetCycleTime: 60,
             targetEfficiency: 1,
+            weekObjective: 1500,
           },
         }),
       )

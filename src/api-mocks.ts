@@ -29,6 +29,7 @@ const handlers = [
       shiftEngaged: [...Array(21)].map(() => Math.random() < 0.5),
       targetCycleTime: Math.floor(Math.random() * 600) / 10,
       targetEfficiency: Math.floor(Math.random() * 1000) / 1000,
+      weekObjective: Math.floor(Math.random() * 10000),
     })
   }),
 
