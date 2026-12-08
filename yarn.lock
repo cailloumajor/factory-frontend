@@ -362,10 +362,10 @@
     "@types/tough-cookie" "^4.0.5"
     tough-cookie "^4.1.4"
 
-"@cailloumajor/frontend-utils-wasm@3.0.3":
-  version "3.0.3"
-  resolved "https://npm.pkg.github.com/download/@cailloumajor/frontend-utils-wasm/3.0.3/81ce0d3eb3a98c5e1f1ee70112c17375bad00fec#81ce0d3eb3a98c5e1f1ee70112c17375bad00fec"
-  integrity sha512-yRsYxbDOXdnvtuVBH3TCGHSKYC9PW0Bw0jncTOTtrRUf3V9+WT2pMKPZFZgnwhWun952rCOaxbKnEQ5JyLUyhw==
+"@cailloumajor/frontend-utils-wasm@3.0.1":
+  version "3.0.1"
+  resolved "https://npm.pkg.github.com/download/@cailloumajor/frontend-utils-wasm/3.0.1/33babf9e14c6e4d8f38f92ee81966921e683ee84#33babf9e14c6e4d8f38f92ee81966921e683ee84"
+  integrity sha512-vJUAT5dV/GkGWLGpQkVCZ09Lp/nkClsGwIRZVsXvLTxJpjtQudS/F73gTLvvZAvOxaMPuWTV5iYyF/gha+x4xQ==
 
 "@colors/colors@1.5.0":
   version "1.5.0"

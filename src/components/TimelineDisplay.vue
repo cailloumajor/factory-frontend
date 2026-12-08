@@ -91,7 +91,22 @@ const errorStyle = computed(() => ({
   fontSize: `${cardHeight.value * 0.12}px`,
 }))
 
+// Set to true once the WASM module has been successfully initialized.
+let wasmReady = false
+
 onMounted(() => {
+  if (!wasmReady) {
+    // WASM initialization failed: the error is already displayed, only keep
+    // the card height up to date so that the error message is sized properly.
+    useResizeObserver(cardElem, (entries) => {
+      for (const entry of entries) {
+        if (entry.contentBoxSize?.length) {
+          cardHeight.value = entry.contentBoxSize[0].blockSize
+        }
+      }
+    })
+    return
+  }
   if (canvasElem.value === null) {
     throw new Error("canvas element ref is null")
   }
@@ -153,5 +168,14 @@ onMounted(() => {
   }, 200)
 })
 
-await init(wasmUrl)
+// If the WASM module fails to initialize (e.g. unsupported WebAssembly
+// features on older browsers), the error must not be propagated: Vue would
+// mount the component without rendering it, and the real error would be
+// hidden behind a null canvas ref in the mounted hook.
+try {
+  await init(wasmUrl)
+  wasmReady = true
+} catch (err) {
+  error.value = `WASM initialization error: ${String(err)}`
+}
 </script>

@@ -59,6 +59,26 @@ describe("TimelineDisplay", () => {
       })
   })
 
+  it("shows WASM initialization error", () => {
+    cy.get<SinonStub>("@wasm-init-stub").invoke(
+      "rejects",
+      new Error("wasm test error"),
+    )
+
+    mountComponent()
+
+    cy.dataCy("timeline-canvas").should("not.be.visible")
+    cy.dataCy("timeline-error")
+      .should("contain.text", "WASM initialization error:")
+      .and("contain.text", "wasm test error")
+      .and(($el) => {
+        expect($el).to.have.css("font-size")
+        expect(parseFloat($el.css("font-size"))).to.be.closeTo(24, 0.1)
+      })
+    cy.get("@timeline-stub").should("not.have.been.called")
+    cy.get("@draw-stub").should("not.have.been.called")
+  })
+
   it("reacts to parent resize", () => {
     const checkCanvasSize = (height: number, width: number) => {
       cy.dataCy("timeline-canvas")
