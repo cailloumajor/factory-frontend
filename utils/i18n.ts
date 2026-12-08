@@ -7,6 +7,15 @@ import type { State } from "@/utils/state.ts"
 import en from "@/locales/en.json" with { type: "json" }
 import fr from "@/locales/fr.json" with { type: "json" }
 
+declare module "i18next" {
+  export interface CustomTypeOptions {
+    enableSelector: true
+    resources: {
+      translation: typeof en
+    }
+  }
+}
+
 const resources = {
   en: {
     translation: en,
