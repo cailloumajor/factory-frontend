@@ -5,7 +5,7 @@
 
 ### Features
 
-* add weekly objective input to engagement configuration ([1d86b0a](https://github.com/cailloumajor/factory-frontend/commit/1d86b0a1693d98ff27f479a546c2cc5afb0ae709))
+* add weekly objective input to engagement configuration ([879bbe7](https://github.com/cailloumajor/factory-frontend/commit/879bbe77bc7fce00092c0e6a450d6971c43f720d))
 
 ## [2.4.5](https://github.com/cailloumajor/factory-frontend/compare/v2.4.4...v2.4.5) (2026-01-29)
 
