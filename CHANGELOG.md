@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.1](https://github.com/cailloumajor/factory-frontend/compare/v2.5.0...v2.5.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* restore timeline display on Samsung signage screens ([1842dd3](https://github.com/cailloumajor/factory-frontend/commit/1842dd33b7d6fce9cbbb03b86b26df09a5087734))
+
 ## [2.5.0](https://github.com/cailloumajor/factory-frontend/compare/v2.4.5...v2.5.0) (2026-12-08)
 
 
