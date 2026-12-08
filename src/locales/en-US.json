@@ -26,6 +26,7 @@
   "linesEngagement": "Lines Engagement",
   "cycleTime": "Cycle time (s)",
   "efficiency": "OEE (%)",
+  "weekObjective": "Weekly objective (parts)",
   "invalid": "Invalid",
   "weekDays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
   "checkAll": "Check all",

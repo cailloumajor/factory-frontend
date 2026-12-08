@@ -29,6 +29,7 @@ declare module "vue-i18n" {
     linesEngagement: string
     cycleTime: string
     efficiency: string
+    weekObjective: string
     invalid: string
     weekDays: string[]
     checkAll: string

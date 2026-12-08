@@ -26,6 +26,7 @@
   "linesEngagement": "Engagement des lignes",
   "cycleTime": "Temps de cycle (s)",
   "efficiency": "TRS (%)",
+  "weekObjective": "Objectif hebdo (pièces)",
   "invalid": "Invalide",
   "weekDays": ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
   "checkAll": "Tout cocher",

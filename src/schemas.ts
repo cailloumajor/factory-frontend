@@ -41,4 +41,7 @@ export const engagementPartnerConfigSchema = z.object({
   shiftEngaged: z.array(z.boolean()),
   targetCycleTime: z.number().nonnegative(),
   targetEfficiency: z.number().nonnegative(),
+  // Defaults to 0 so that partners configured before this field existed
+  // can still be loaded, and then saved with a valid value.
+  weekObjective: z.number().int().nonnegative().default(0),
 })

@@ -71,6 +71,7 @@ app
       shiftEngaged: new Array(21).fill(true),
       targetCycleTime: 54.78,
       targetEfficiency: 0.844,
+      weekObjective: 5000,
     })
   })
   .patch(express.json(), (req, res) => {

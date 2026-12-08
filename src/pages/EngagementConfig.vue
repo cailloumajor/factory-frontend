@@ -71,6 +71,7 @@
             <th></th>
             <th>{{ t("cycleTime") }}</th>
             <th>{{ t("efficiency") }}</th>
+            <th>{{ t("weekObjective") }}</th>
           </thead>
           <tbody>
             <tr
@@ -115,6 +116,20 @@
                   <!-- (row.targetEfficiency = parseFloat(String(value)) / 100) -->
                 </div>
               </td>
+              <td>
+                <div class="row flex-center">
+                  <QInput
+                    ref="weekObjectiveInputRefs"
+                    v-model.number="row.weekObjective"
+                    :error-message="t('invalid')"
+                    :rules="[isNonNegativeInteger]"
+                    dense
+                    outlined
+                    size="6"
+                    data-cy="week-objective-input"
+                  />
+                </div>
+              </td>
             </tr>
           </tbody>
         </QMarkupTable>
@@ -146,6 +161,7 @@ interface LineConfiguration {
   }[]
   targetCycleTime: number
   targetEfficiency: number
+  weekObjective: number
 }
 
 const props = defineProps<{
@@ -162,9 +178,14 @@ const firstShiftIndex = ref(0)
 
 const cycleTimeInputRefs = ref<QInput[]>([])
 const efficiencyInputRefs = ref<QInput[]>([])
+const weekObjectiveInputRefs = ref<QInput[]>([])
 
 const allInputsValid = computed(() =>
-  [cycleTimeInputRefs.value, efficiencyInputRefs.value]
+  [
+    cycleTimeInputRefs.value,
+    efficiencyInputRefs.value,
+    weekObjectiveInputRefs.value,
+  ]
     .flat()
     .every((input) => !input.hasError),
 )
@@ -195,6 +216,9 @@ const isPositive = (value: number) => value > 0
 
 const isMaxHundred = (value: number) => value <= 100
 
+const isNonNegativeInteger = (value: number) =>
+  Number.isInteger(value) && value >= 0
+
 function efficiencyPercent(rawValue: number) {
   return Math.floor(rawValue * 1000) / 10
 }
@@ -219,11 +243,12 @@ function submit() {
   disableSubmit.value = true
   Promise.all(
     linesConfiguration.value.map(
-      ({ id, shifts, targetCycleTime, targetEfficiency }) =>
+      ({ id, shifts, targetCycleTime, targetEfficiency, weekObjective }) =>
         configApi.patch(id, {
           shiftEngaged: shifts.map(({ engaged }) => engaged),
           targetCycleTime,
           targetEfficiency,
+          weekObjective,
         }),
     ),
   )
@@ -269,13 +294,20 @@ configApi
     linesConfiguration.value = partnerConfigs.map(
       ({
         id,
-        config: { title, shiftEngaged, targetCycleTime, targetEfficiency },
+        config: {
+          title,
+          shiftEngaged,
+          targetCycleTime,
+          targetEfficiency,
+          weekObjective,
+        },
       }) => ({
         id,
         title,
         shifts: shiftEngaged.map((engaged) => ({ engaged })),
         targetCycleTime,
         targetEfficiency,
+        weekObjective,
       }),
     )
   })
