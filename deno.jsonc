@@ -75,7 +75,7 @@
     "daisyui": "npm:daisyui@5.8.3",
     "fresh": "jsr:@fresh/core@2.3.3",
     "i18next": "npm:i18next@27.2.11",
-    "i18next-http-middleware": "npm:i18next-http-middleware@3.11.1",
+    "i18next-http-middleware": "npm:i18next-http-middleware@3.11.2",
     "ky": "npm:ky@2.2.0",
     "morgan": "npm:morgan@1.12.1", // dev
     "preact": "npm:preact@10.29.8",
