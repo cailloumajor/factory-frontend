@@ -82,7 +82,7 @@
     "npm:preact@10.29.8": "10.29.8_preact-render-to-string@6.8.3",
     "npm:preact@^10.28.2": "10.29.8_preact-render-to-string@6.8.3",
     "npm:preact@^10.29.1": "10.29.8_preact-render-to-string@6.8.3",
-    "npm:puppeteer@26.0.0": "26.0.0",
+    "npm:puppeteer@26.1.0": "26.1.0",
     "npm:rollup@^4.55.1": "4.70.1",
     "npm:sinon@22.1.0": "22.1.0",
     "npm:tailwindcss@4.3.5": "4.3.5",
@@ -975,8 +975,8 @@
     "@protobufjs/utf8@1.1.2": {
       "integrity": "sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug=="
     },
-    "@puppeteer/browsers@3.3.1": {
-      "integrity": "sha512-uPUGYSnpCmCbCgY+eGXeneCDeLmNOjNxeyyXhxPyYRg/E6ZKQqsNDB+njfrtFqRuv3I/n/Gt1xNc+yeqatR3Xw==",
+    "@puppeteer/browsers@3.3.2": {
+      "integrity": "sha512-1rWoNCQQycUgZX0Wtn3yQBO58zxFaQa6DXMXLHZC4lNPpS5SJ1FDEzdl5iNf6d4TXERXdAl9j7aw1h8it8VqFA==",
       "dependencies": [
         "modern-tar",
         "yargs"
@@ -1381,7 +1381,7 @@
         "protobufjs"
       ]
     },
-    "chromium-bidi@157.0.8090-0_devtools-protocol@0.0.1724436": {
+    "chromium-bidi@157.0.8090-0_devtools-protocol@0.0.1734725": {
       "integrity": "sha512-KJw7IQgqXwxpJgJlEIPg5mr2ZoqA+jkTRtc5EABI7sUJ3bu3cpI7NuEBoj4Gn1AsF78CaT9So5WQWspK3/wYag==",
       "dependencies": [
         "devtools-protocol",
@@ -1427,8 +1427,8 @@
     "detect-libc@2.1.2": {
       "integrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ=="
     },
-    "devtools-protocol@0.0.1724436": {
-      "integrity": "sha512-GcO1782pvzpmY4pQO1zjr8WZ95Wv8GodOs0v5J9QWwLGulTzfYIYECEd9iUsnqJmcehu+VMKxZquvjY8T2jhAA=="
+    "devtools-protocol@0.0.1734725": {
+      "integrity": "sha512-MR4wa1X950I/Xah+jSm5WyquFKm/7vWX1tzTCxqDlu2Oxb7sGHkZ3kMk/xKpCbJt1iwSvKTxwV6PSnJNw73Xqg=="
     },
     "diff@9.0.0": {
       "integrity": "sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw=="
@@ -1820,8 +1820,8 @@
       ],
       "scripts": true
     },
-    "puppeteer-core@26.0.0": {
-      "integrity": "sha512-GNnGKv4g7uXepoXMsQGt8ghgongs9MKF/lzN5RDlbpEY0IOY9G46NfHZmw1IcEUyB9ufeAZh+PZ6NdvJkHzvBQ==",
+    "puppeteer-core@26.1.0": {
+      "integrity": "sha512-zDIIi8ja5hGSg4uujrrUELLe2neNDSwRIdmzRCjVMGyUJyf72cpMxYvVZUW8PG1mjQSaflcBM++4aZe4ZRIOrA==",
       "dependencies": [
         "@puppeteer/browsers",
         "chromium-bidi",
@@ -1831,8 +1831,8 @@
         "ws"
       ]
     },
-    "puppeteer@26.0.0": {
-      "integrity": "sha512-68uLqSYpk1DZ2sSjmlrmnPIACEbyRYSyuKOhl0pCFXcR49wZ5YzaAHBdBnUMwOGj4JBQZcuzWg0+Xz9MLy5F0w==",
+    "puppeteer@26.1.0": {
+      "integrity": "sha512-Jrw9dAKNSF59GE8uLPeb1ep6YVnXQSGVtoLcETh4EzZgr/s0fwA1PAUov3rwlQqmN1fGOticlpU8lNJCJxeP+A==",
       "dependencies": [
         "@puppeteer/browsers",
         "chromium-bidi",
@@ -2045,7 +2045,7 @@
       "npm:ky@2.2.0",
       "npm:morgan@1.12.1",
       "npm:preact@10.29.8",
-      "npm:puppeteer@26.0.0",
+      "npm:puppeteer@26.1.0",
       "npm:sinon@22.1.0",
       "npm:tailwindcss@4.3.5",
       "npm:vite@7.3.8",
