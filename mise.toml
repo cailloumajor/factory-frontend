@@ -2,7 +2,7 @@
 betterleaks = "latest"
 caddy = "latest"
 cocogitto = "latest"
-deno = "2.9.8"
+deno = "2.9.9"
 editorconfig-checker = "latest"
 "github:docker/docker-language-server" = "latest"
 hadolint = "latest"
