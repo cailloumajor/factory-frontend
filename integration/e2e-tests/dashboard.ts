@@ -274,7 +274,8 @@ Deno.test("displays the timeline", async (t) => {
         const pixels = new Uint32Array(imageData?.data.buffer ?? new ArrayBuffer())
         return pixels.some((pixel) => pixel !== 0)
       },
-      { polling: "mutation" },
+      // Painting the canvas changes pixels without triggering a DOM mutation.
+      { polling: 100 },
     )
   })
 })
