@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.0.0-rc.7](https://github.com/cailloumajor/factory-frontend/compare/v3.0.0-rc.6...v3.0.0-rc.7) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @preact/signals to v2.12.0 ([c086050](https://github.com/cailloumajor/factory-frontend/commit/c086050d1b72baf8bafd0794d611540327dd9165))
+* **deps:** update dependency i18next to v27.2.12 ([ab600f9](https://github.com/cailloumajor/factory-frontend/commit/ab600f982e08d9fb905a0dc84a9464a07d89f9bd))
+* **deps:** update dependency i18next to v27.2.13 ([082742c](https://github.com/cailloumajor/factory-frontend/commit/082742c3d9044392c5bf47d496148dff7dbd8a0b))
+* **deps:** update dependency ky to v2.3.0 ([ff4250b](https://github.com/cailloumajor/factory-frontend/commit/ff4250be975379198fb638aecdbc4a5ac24ebd9c))
+
 ## [3.0.0-rc.6](https://github.com/cailloumajor/factory-frontend/compare/v3.0.0-rc.5...v3.0.0-rc.6) (2026-12-12)
 
 
