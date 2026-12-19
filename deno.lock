@@ -82,7 +82,7 @@
     "npm:preact@10.29.8": "10.29.8_preact-render-to-string@6.8.4",
     "npm:preact@^10.28.2": "10.29.8_preact-render-to-string@6.8.4",
     "npm:preact@^10.29.1": "10.29.8_preact-render-to-string@6.8.4",
-    "npm:puppeteer@26.1.0": "26.1.0",
+    "npm:puppeteer@26.2.0": "26.2.0",
     "npm:rollup@^4.55.1": "4.70.2",
     "npm:sinon@22.1.0": "22.1.0",
     "npm:tailwindcss@4.3.5": "4.3.5",
@@ -975,8 +975,8 @@
     "@protobufjs/utf8@1.1.2": {
       "integrity": "sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug=="
     },
-    "@puppeteer/browsers@3.3.2": {
-      "integrity": "sha512-1rWoNCQQycUgZX0Wtn3yQBO58zxFaQa6DXMXLHZC4lNPpS5SJ1FDEzdl5iNf6d4TXERXdAl9j7aw1h8it8VqFA==",
+    "@puppeteer/browsers@3.3.3": {
+      "integrity": "sha512-Spnk3z9f0kdpv2MDtrYKLBgfiOHZS8VpoSPUMRtvNSByTR6cwZqNoQkHebwKTfFiKhzYrFJs4TvEnegFjGAf2g==",
       "dependencies": [
         "modern-tar",
         "yargs"
@@ -1381,7 +1381,7 @@
         "protobufjs"
       ]
     },
-    "chromium-bidi@157.0.8090-0_devtools-protocol@0.0.1734725": {
+    "chromium-bidi@157.0.8090-0_devtools-protocol@0.0.1756183": {
       "integrity": "sha512-KJw7IQgqXwxpJgJlEIPg5mr2ZoqA+jkTRtc5EABI7sUJ3bu3cpI7NuEBoj4Gn1AsF78CaT9So5WQWspK3/wYag==",
       "dependencies": [
         "devtools-protocol",
@@ -1427,8 +1427,8 @@
     "detect-libc@2.1.2": {
       "integrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ=="
     },
-    "devtools-protocol@0.0.1734725": {
-      "integrity": "sha512-MR4wa1X950I/Xah+jSm5WyquFKm/7vWX1tzTCxqDlu2Oxb7sGHkZ3kMk/xKpCbJt1iwSvKTxwV6PSnJNw73Xqg=="
+    "devtools-protocol@0.0.1756183": {
+      "integrity": "sha512-ZRO5szxXXxeeNmZUfcbfsOan1hXrnluXbFxyYUDUeXrEGn1uUEgMueLfqzOPgWHHiMj0/j67OufnzNY366ccpQ=="
     },
     "diff@9.0.0": {
       "integrity": "sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw=="
@@ -1820,8 +1820,8 @@
       ],
       "scripts": true
     },
-    "puppeteer-core@26.1.0": {
-      "integrity": "sha512-zDIIi8ja5hGSg4uujrrUELLe2neNDSwRIdmzRCjVMGyUJyf72cpMxYvVZUW8PG1mjQSaflcBM++4aZe4ZRIOrA==",
+    "puppeteer-core@26.2.0": {
+      "integrity": "sha512-MZeTcd4GyhaKvARtB5evhyVeqnHiGa8Y5X5T98DBJvAA6T2iVr+vDkt5j0PdUi/5m9WZYTspmKbvSkp4jH9d9Q==",
       "dependencies": [
         "@puppeteer/browsers",
         "chromium-bidi",
@@ -1831,8 +1831,8 @@
         "ws"
       ]
     },
-    "puppeteer@26.1.0": {
-      "integrity": "sha512-Jrw9dAKNSF59GE8uLPeb1ep6YVnXQSGVtoLcETh4EzZgr/s0fwA1PAUov3rwlQqmN1fGOticlpU8lNJCJxeP+A==",
+    "puppeteer@26.2.0": {
+      "integrity": "sha512-s5cAuGAVdCHwvEEnBnK4mlqLB+PJ1YJrNbjZt9Krq9fQTF8/jYy4VPpOH/pCxjm8OFnl3zcLQxwF/SmeoGEHjw==",
       "dependencies": [
         "@puppeteer/browsers",
         "chromium-bidi",
@@ -1995,8 +1995,8 @@
     "yallist@3.1.1": {
       "integrity": "sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g=="
     },
-    "yargs-parser@22.0.0": {
-      "integrity": "sha512-rwu/ClNdSMpkSrUb+d6BRsSkLUq1fmfsY6TOpYzTwvwkg1/NRG85KBy3kq++A8LKQwX6lsu+aWad+2khvuXrqw=="
+    "yargs-parser@22.0.1": {
+      "integrity": "sha512-gkUDz4TQOR0uDZku22nSnyeaCEpfoKlTKLGH1T5dpNU25rDX185GjC0y2xupfLAX0V+cxwjAoqREmh9XWqv5vQ=="
     },
     "yargs@18.2.1": {
       "integrity": "sha512-0jkW1G4tKoGBS83KX29iv8yjnnfWi2mpl/llURSvX+ldzzowcb7yfhGNWtoInymcYjRSqh1n/ZfcuJZoc/fZfQ==",
@@ -2045,7 +2045,7 @@
       "npm:ky@2.3.0",
       "npm:morgan@1.12.1",
       "npm:preact@10.29.8",
-      "npm:puppeteer@26.1.0",
+      "npm:puppeteer@26.2.0",
       "npm:sinon@22.1.0",
       "npm:tailwindcss@4.3.5",
       "npm:vite@7.3.8",
