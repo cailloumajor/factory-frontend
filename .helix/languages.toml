@@ -9,6 +9,10 @@ roots = ["deno.json", "deno.jsonc", "package.json"]
 language-servers = ["deno-lsp"]
 
 [[language]]
+name = "pkl"
+auto-format = true
+
+[[language]]
 name = "typescript"
 roots = ["deno.json", "deno.jsonc", "package.json"]
 auto-format = true
@@ -24,3 +28,7 @@ language-servers = ["deno-lsp", "tailwindcss-ls"]
 command = "deno"
 args = ["lsp"]
 config.deno.enable = true
+
+[language-server.pkl-lsp]
+command = "pkl-lsp"
+args = ["--stdio"]
