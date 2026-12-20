@@ -1,2 +1,2 @@
-[default]
-extend-ignore-re = ["no-inferrable-types"]
+[default.extend-identifiers]
+arbitre = "arbitre"
