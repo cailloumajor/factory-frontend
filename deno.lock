@@ -82,7 +82,7 @@
     "npm:preact@10.29.8": "10.29.8_preact-render-to-string@6.8.4",
     "npm:preact@^10.28.2": "10.29.8_preact-render-to-string@6.8.4",
     "npm:preact@^10.29.1": "10.29.8_preact-render-to-string@6.8.4",
-    "npm:puppeteer@26.2.0": "26.2.0",
+    "npm:puppeteer@26.3.0": "26.3.0",
     "npm:rollup@^4.55.1": "4.71.1",
     "npm:sinon@22.1.0": "22.1.0",
     "npm:tailwindcss@4.3.5": "4.3.5",
@@ -1820,8 +1820,8 @@
       ],
       "scripts": true
     },
-    "puppeteer-core@26.2.0": {
-      "integrity": "sha512-MZeTcd4GyhaKvARtB5evhyVeqnHiGa8Y5X5T98DBJvAA6T2iVr+vDkt5j0PdUi/5m9WZYTspmKbvSkp4jH9d9Q==",
+    "puppeteer-core@26.3.0": {
+      "integrity": "sha512-FUwJEAhsIpKZQ6OMI6TkoxLUqbBaxIb7wHgiZ4hmL5efv6IQY56NiIf7m3YWRvdoVn0KeTWXEGJQEnEreSo/ig==",
       "dependencies": [
         "@puppeteer/browsers",
         "chromium-bidi",
@@ -1831,8 +1831,8 @@
         "ws"
       ]
     },
-    "puppeteer@26.2.0": {
-      "integrity": "sha512-s5cAuGAVdCHwvEEnBnK4mlqLB+PJ1YJrNbjZt9Krq9fQTF8/jYy4VPpOH/pCxjm8OFnl3zcLQxwF/SmeoGEHjw==",
+    "puppeteer@26.3.0": {
+      "integrity": "sha512-iWNC3uTws+gbfsUpPvS2CYWCamdHxCDvGZwZPMLpHzF7a4EgfiY9wYJPmvCQ/pVv3tUw9lTuiHHWSd3vQvMVMw==",
       "dependencies": [
         "@puppeteer/browsers",
         "chromium-bidi",
@@ -2045,7 +2045,7 @@
       "npm:ky@2.3.0",
       "npm:morgan@1.12.1",
       "npm:preact@10.29.8",
-      "npm:puppeteer@26.2.0",
+      "npm:puppeteer@26.3.0",
       "npm:sinon@22.1.0",
       "npm:tailwindcss@4.3.5",
       "npm:vite@7.3.8",
