@@ -75,7 +75,7 @@
     "npm:esbuild@0.25.7": "0.25.7",
     "npm:esbuild@~0.25.5": "0.25.12",
     "npm:i18next-http-middleware@3.11.2": "3.11.2",
-    "npm:i18next@27.2.14": "27.2.14",
+    "npm:i18next@27.2.15": "27.2.15",
     "npm:ky@2.3.0": "2.3.0",
     "npm:morgan@1.12.1": "1.12.1",
     "npm:preact-render-to-string@^6.6.3": "6.8.4_preact@10.29.8",
@@ -1608,8 +1608,8 @@
     "i18next-http-middleware@3.11.2": {
       "integrity": "sha512-OMXLbyjx8+/sOy6uov9tnWIjmHkRU76By7KUR6FLfK8XoKj1ELpHlvOqRrwluamZS/eG9UtQMUTxpc8/rVuoXw=="
     },
-    "i18next@27.2.14": {
-      "integrity": "sha512-STe0SKBQ3NwnVHl3kT4sDl/EnHc2NFgmAGk7igx1kGIpFMSRaatui7PY1rf8wGd3mZBAmmyTb1rEHrU/VhkIHg=="
+    "i18next@27.2.15": {
+      "integrity": "sha512-DugSlmNSb3gaEa7Hm+DZgAJGx8D6U35fadkAbVHTwxL6JGOPX3yS7QfkAFwxzThl2xOoVk1CSRdaLazQ7wm+Ww=="
     },
     "jiti@2.7.0": {
       "integrity": "sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==",
@@ -2041,7 +2041,7 @@
       "npm:clsx@2.1.1",
       "npm:daisyui@5.8.3",
       "npm:i18next-http-middleware@3.11.2",
-      "npm:i18next@27.2.14",
+      "npm:i18next@27.2.15",
       "npm:ky@2.3.0",
       "npm:morgan@1.12.1",
       "npm:preact@10.29.8",
