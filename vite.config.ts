@@ -48,7 +48,8 @@ const freshIslandUrlFix: Plugin = {
 
 export default defineConfig({
   plugins: [
-    fresh(),
+    // Spread to avoid a Deno LSP false positive on the nested array (`deno check` accepts both).
+    ...fresh(),
     freshIslandUrlFix,
     tailwindcss(),
     httpLogger,
