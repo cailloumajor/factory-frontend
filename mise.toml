@@ -30,6 +30,8 @@ description = "Run unit tests"
 env.LC_ALL = "C"
 env.TZ = "UTC"
 run = [
+  # Islands are tested client-side: use the same kind of JSX transform as Fresh does for the browser,
+  # because `precompile` (set in deno.jsonc) outputs HTML templates that only SSR can render.
   '''sed 's|\s*//.*$||' deno.jsonc | jq '.compilerOptions.jsx = "react-jsxdev"' > deno-tests.json''',
   "deno test --allow-env --config deno-tests.json --coverage",
 ]
