@@ -68,7 +68,7 @@
     "npm:@types/babel__core@^7.20.5": "7.20.5",
     "npm:@types/morgan@1.9.10": "1.9.10",
     "npm:@types/sinon@22.0.2": "22.0.2",
-    "npm:centrifuge@5.9.0": "5.9.0",
+    "npm:centrifuge@5.9.1": "5.9.1",
     "npm:clsx@2.1.1": "2.1.1",
     "npm:daisyui@5.8.3": "5.8.3",
     "npm:esbuild-wasm@~0.25.11": "0.25.12",
@@ -1374,8 +1374,8 @@
     "caniuse-lite@1.0.30001835": {
       "integrity": "sha512-IG9v1v4TDMba/t3JZ1D1z1N+t2WIkFg3OnHbYwKR0tgbFbDK86BjYKUF1tPV4AzSESzvrSEDCPHvNs6oL5oyww=="
     },
-    "centrifuge@5.9.0": {
-      "integrity": "sha512-4sneumMOMdEYqoO8TvM157O5q48/QXVAMxSq53yWIjDlkuV2VpbnpCo3Xag/9XY2wadd4+Ptsure2HIjihk9vA==",
+    "centrifuge@5.9.1": {
+      "integrity": "sha512-jl8wogLBUoCefy4HxkzJsvpRSxVvsJHxMa/9y9FGdypOAQpE15bOzfhdzcjfviL/7orQRnkIW8AhDG0s+pMOmA==",
       "dependencies": [
         "events",
         "protobufjs"
@@ -2037,7 +2037,7 @@
       "npm:@testing-library/preact@3.2.6",
       "npm:@types/morgan@1.9.10",
       "npm:@types/sinon@22.0.2",
-      "npm:centrifuge@5.9.0",
+      "npm:centrifuge@5.9.1",
       "npm:clsx@2.1.1",
       "npm:daisyui@5.8.3",
       "npm:i18next-http-middleware@3.11.2",
