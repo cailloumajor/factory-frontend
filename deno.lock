@@ -50,10 +50,10 @@
     "npm:@babel/core@^7.28.0": "7.29.21",
     "npm:@babel/preset-react@^7.27.1": "7.29.17_@babel+core@7.29.21",
     "npm:@faker-js/faker@10.6.0": "10.6.0",
-    "npm:@fontsource-variable/quicksand@6.0.0": "6.0.0",
-    "npm:@fontsource-variable/roboto-mono@6.0.0": "6.0.0",
-    "npm:@fontsource-variable/roboto@6.0.0": "6.0.0",
-    "npm:@fontsource/noto-color-emoji@6.0.0": "6.0.0",
+    "npm:@fontsource-variable/quicksand@6.0.1": "6.0.1",
+    "npm:@fontsource-variable/roboto-mono@6.0.1": "6.0.1",
+    "npm:@fontsource-variable/roboto@6.0.1": "6.0.1",
+    "npm:@fontsource/noto-color-emoji@6.0.1": "6.0.1",
     "npm:@formatjs/intl-durationformat@0.13.3": "0.13.3",
     "npm:@happy-dom/global-registrator@21.0.4": "21.0.4",
     "npm:@mdi/js@7.4.47": "7.4.47",
@@ -837,17 +837,17 @@
     "@faker-js/faker@10.6.0": {
       "integrity": "sha512-3RQHgEtvL1Frl/d1cSreo7qhJ3Gk1OdNUai/CtZ8G+wYeRQnJih3s9xJ9/kgYekPQRdwgh0HXRPqMlzWGwivIQ=="
     },
-    "@fontsource-variable/quicksand@6.0.0": {
-      "integrity": "sha512-0QoS6IDIxxZtR7zJLlkzwCiG0Jp8L6wnKYYDtlyGRPJ0jv9y+vg7ML5iHcB3M7veY4irTV4FFVi4aIkJmT99/A=="
+    "@fontsource-variable/quicksand@6.0.1": {
+      "integrity": "sha512-NRV3s16HkXeeF7RZ0uUMiQC8gby6NbWNmlyL7nXjQt8EhfCMlySUjOkCs2MaOpV5cDa8lFcgACeIPQ8B6QnKZw=="
     },
-    "@fontsource-variable/roboto-mono@6.0.0": {
-      "integrity": "sha512-hBN7lMVb9hJLzzdpvlyaPOeYkAyyHFcRBhiAe0/0vVU18M8/2oijd3Ju4g+m6+RLyzYQLE6thSBQypMzrutKGQ=="
+    "@fontsource-variable/roboto-mono@6.0.1": {
+      "integrity": "sha512-ktEzOiEFiFe6TYyp+bP3UKnhDXew+Mva7FS5lHfmyE3ZTFuHlwd9/0pkolUoRBdYS1Nd3y9NmVJNa6QP7FV8fg=="
     },
-    "@fontsource-variable/roboto@6.0.0": {
-      "integrity": "sha512-KKscBNuX0itgSTeVntf+K6+3QdMtQxjkug11+aELafK9P4H/+XmuabRoegz4kv2SEPbMKAAiHO599yQfQi8Frg=="
+    "@fontsource-variable/roboto@6.0.1": {
+      "integrity": "sha512-WGlSZKgDzoDUWBGtNLfuSSK3o9/cnVaMZpemDB54dbIzfTWCsD2br4nfwMK5SsiQBgwb8JolusfxA/GWCN+iIw=="
     },
-    "@fontsource/noto-color-emoji@6.0.0": {
-      "integrity": "sha512-PD371KkNJg5nWQHRHhvWdPSe4I+CcNlC6ekRUkHNMopINYpOy2qkqI8+KlvhXu0/a0UO5Guz0SUTbYJsqAIrgw=="
+    "@fontsource/noto-color-emoji@6.0.1": {
+      "integrity": "sha512-LqRSfXWTOjGmwncoQrjpjvjjAeNE/8qEIL2dNV2M2oX0JxmngjcNf2uc6ct1LZGABYzR+stN2QArjrrBdGpevg=="
     },
     "@formatjs/bigdecimal@0.2.12": {
       "integrity": "sha512-KSFLj/KBZfanDW3BpMytGLrZFB8gGvxbtJkB2NBkw3SW0nR8Yno2Ea2s62vCFaJ4GHfGMWDoXfBxzpfKwOfgAg=="
@@ -2024,10 +2024,10 @@
       "jsr:@std/path@1.1.6",
       "jsr:@std/testing@1.0.21",
       "npm:@faker-js/faker@10.6.0",
-      "npm:@fontsource-variable/quicksand@6.0.0",
-      "npm:@fontsource-variable/roboto-mono@6.0.0",
-      "npm:@fontsource-variable/roboto@6.0.0",
-      "npm:@fontsource/noto-color-emoji@6.0.0",
+      "npm:@fontsource-variable/quicksand@6.0.1",
+      "npm:@fontsource-variable/roboto-mono@6.0.1",
+      "npm:@fontsource-variable/roboto@6.0.1",
+      "npm:@fontsource/noto-color-emoji@6.0.1",
       "npm:@formatjs/intl-durationformat@0.13.3",
       "npm:@happy-dom/global-registrator@21.0.4",
       "npm:@mdi/js@7.4.47",
