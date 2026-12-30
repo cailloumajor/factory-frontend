@@ -5,7 +5,14 @@ import type { HTMLAttributes } from "preact"
 import { useEffect } from "preact/hooks"
 
 import { Icon } from "@/components/Icon.tsx"
-import { init, logout, type User as AuthUser } from "@/utils/auth.ts"
+import { enableSso, init, logout, type User as AuthUser } from "@/utils/auth.ts"
+
+// Add a level of import indirection to allow stubbing in tests.
+export const indirectImports = {
+  enableSso,
+  init,
+  logout,
+}
 
 interface UserProps extends HTMLAttributes<HTMLDivElement> {
   /** The text to be displayed when waiting for user badge. */
@@ -39,7 +46,7 @@ export function User(props: UserProps) {
 
   /** Authenticates with the current session or SSO, resetting the user on failure. */
   const login = () => {
-    init().then((currentUser) => {
+    indirectImports.init().then((currentUser) => {
       props.user.value = currentUser
     }).catch((err) => {
       props.user.value = null
@@ -49,10 +56,10 @@ export function User(props: UserProps) {
 
   const onBtnClick = () => {
     if (props.user.value === null) {
-      sessionStorage.removeItem("no-sso")
+      indirectImports.enableSso()
       login()
     } else {
-      logout().then(() => {
+      indirectImports.logout().then(() => {
         props.user.value = null
       }).catch((err) => {
         props.errorText.value = String(err)
@@ -69,12 +76,13 @@ export function User(props: UserProps) {
   useEffect(login, [])
 
   return (
-    <div class={clsx(props.class, "flex", "items-center", "gap-1")}>
+    <div class={clsx(props.class, "flex", "items-center", "gap-1")} data-testid="user-root">
       <Icon iconSvg={authTypeSvg.value} class="size-6" />
       <span>{userText}</span>
       <button
         type="button"
         class="btn btn-sm btn-square btn-ghost text-inherit tooltip tooltip-bottom"
+        aria-label={btnTooltip}
         data-tip={btnTooltip}
         onClick={onBtnClick}
       >

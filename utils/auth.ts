@@ -59,7 +59,7 @@ export async function init(): Promise<User | null> {
 export async function loginWithBadge(uid: string): Promise<User> {
   try {
     const badgeUser = await authApi.post("badge", { json: { uid } }).json(userSchema)
-    sessionStorage.removeItem("no-sso")
+    enableSso()
     return badgeUser
   } catch (err) {
     logSchemaIssues(err)
@@ -71,4 +71,9 @@ export async function loginWithBadge(uid: string): Promise<User> {
 export async function logout() {
   await authApi.post("logout")
   sessionStorage.setItem("no-sso", "1")
+}
+
+/** Enable automatic SSO authentication. */
+export function enableSso() {
+  sessionStorage.removeItem("no-sso")
 }
