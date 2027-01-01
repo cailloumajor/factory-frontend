@@ -54,7 +54,7 @@
     "npm:@fontsource-variable/roboto-mono@6.0.1": "6.0.1",
     "npm:@fontsource-variable/roboto@6.0.1": "6.0.1",
     "npm:@fontsource/noto-color-emoji@6.0.1": "6.0.1",
-    "npm:@formatjs/intl-durationformat@0.13.3": "0.13.3",
+    "npm:@formatjs/intl-durationformat@0.13.4": "0.13.4",
     "npm:@happy-dom/global-registrator@21.0.4": "21.0.4",
     "npm:@mdi/js@7.4.47": "7.4.47",
     "npm:@opentelemetry/api@^1.9.0": "1.10.0",
@@ -849,14 +849,14 @@
     "@fontsource/noto-color-emoji@6.0.1": {
       "integrity": "sha512-LqRSfXWTOjGmwncoQrjpjvjjAeNE/8qEIL2dNV2M2oX0JxmngjcNf2uc6ct1LZGABYzR+stN2QArjrrBdGpevg=="
     },
-    "@formatjs/bigdecimal@0.2.12": {
-      "integrity": "sha512-KSFLj/KBZfanDW3BpMytGLrZFB8gGvxbtJkB2NBkw3SW0nR8Yno2Ea2s62vCFaJ4GHfGMWDoXfBxzpfKwOfgAg=="
+    "@formatjs/bigdecimal@0.2.13": {
+      "integrity": "sha512-V3JQShyThHgKJzRHj5Mf4OO3LSV78YJriMnQkl3m60hCkg6lad8ACLgCTW7iSIZttey14FsDQIUiLSbPFOiLXQ=="
     },
     "@formatjs/fast-memoize@3.1.8": {
       "integrity": "sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA=="
     },
-    "@formatjs/intl-durationformat@0.13.3": {
-      "integrity": "sha512-eer9mCYlwayKWQYWBhaTibexwiIiie8RqOC4l3YVpewpct6IbYxG3CSNVedjmNfYlP2dbJMyd495skBZWwz/vQ==",
+    "@formatjs/intl-durationformat@0.13.4": {
+      "integrity": "sha512-yM0qxYiI+jUmAAhQrEoK0kmmGyb5eBoJwaaXjsOxPrSNPBJ2bhgiU1E+28pVwbaZyTQX8jItbbO5Ld/5BzUkdA==",
       "dependencies": [
         "@formatjs/bigdecimal",
         "@formatjs/intl-localematcher"
@@ -2028,7 +2028,7 @@
       "npm:@fontsource-variable/roboto-mono@6.0.1",
       "npm:@fontsource-variable/roboto@6.0.1",
       "npm:@fontsource/noto-color-emoji@6.0.1",
-      "npm:@formatjs/intl-durationformat@0.13.3",
+      "npm:@formatjs/intl-durationformat@0.13.4",
       "npm:@happy-dom/global-registrator@21.0.4",
       "npm:@mdi/js@7.4.47",
       "npm:@preact/signals@2.12.0",

@@ -53,7 +53,7 @@
     "@faker-js/faker": "npm:@faker-js/faker@10.6.0", // dev
     "@fontsource-variable/quicksand": "npm:@fontsource-variable/quicksand@6.0.1",
     "@fontsource/noto-color-emoji": "npm:@fontsource/noto-color-emoji@6.0.1",
-    "@formatjs/intl-durationformat": "npm:@formatjs/intl-durationformat@0.13.3",
+    "@formatjs/intl-durationformat": "npm:@formatjs/intl-durationformat@0.13.4",
     "@fresh/plugin-vite": "jsr:@fresh/plugin-vite@1.1.2",
     "@fontsource-variable/roboto": "npm:@fontsource-variable/roboto@6.0.1",
     "@fontsource-variable/roboto-mono": "npm:@fontsource-variable/roboto-mono@6.0.1",
