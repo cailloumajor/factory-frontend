@@ -33,7 +33,7 @@ services:
       - ./backend.ts:/backend.ts
 
   centrifugo:
-    image: centrifugo/centrifugo:v6.10
+    image: centrifugo/centrifugo:v6.11
     command:
       - centrifugo
       - --config
