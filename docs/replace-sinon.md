@@ -67,7 +67,7 @@ One file per commit, running `mise run test:unit` at each step. New tests use `@
 directly.
 
 - [X] **`Timeline.test.tsx`**: first, as it covers the trickiest cases (wasm and `ResizeObserver`).
-- [ ] **`MachineDataLink.test.tsx`**: `Centrifuge` and `Subscription` instances, events sent with
+- [X] **`MachineDataLink.test.tsx`**: `Centrifuge` and `Subscription` instances, events sent with
       `emit`.
 - [ ] **`Metrics.test.tsx`**: `fetch` and `indirectImports` stubs, `resolvesNext` for successive
       responses.

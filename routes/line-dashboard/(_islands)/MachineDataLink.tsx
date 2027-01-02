@@ -77,11 +77,9 @@ export enum LinkStatus {
   Up,
 }
 
-/** Utilities used by this module, exported to allow mocking for tests. */
-export const moduleUtils = {
-  newCentrifuge(...args: ConstructorParameters<typeof Centrifuge>) {
-    return new Centrifuge(...args)
-  },
+// Add a level of import indirection to allow stubbing in tests.
+export const deps = {
+  Centrifuge,
 }
 
 function statusColor(status: LinkStatus) {
@@ -202,7 +200,7 @@ export function MachineDataLink(props: MachineDataLinkProps) {
         endpoint: `http://${posix.join(centrifugoHostPath, "connection/sse")}`,
       },
     ]
-    const centrifuge = moduleUtils.newCentrifuge(transports, {
+    const centrifuge = new deps.Centrifuge(transports, {
       name: `Frontend (${props.partnerId})`,
       debug: props.debug,
       emulationEndpoint: `http://${posix.join(centrifugoHostPath, "emulation")}`,
