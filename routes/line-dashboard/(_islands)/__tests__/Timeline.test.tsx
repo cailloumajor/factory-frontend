@@ -1,13 +1,13 @@
-import { Timeline } from "@cailloumajor/frontend-utils-wasm"
+import type { Timeline } from "@cailloumajor/frontend-utils-wasm"
 import { useSignal } from "@preact/signals"
 import { assert, assertEquals, assertFalse, assertMatch } from "@std/assert"
+import { assertSpyCallArgs, assertSpyCalls, returnsNext, spy, stub } from "@std/testing/mock"
 import { FakeTime } from "@std/testing/time"
 import { render, waitFor } from "@testing-library/preact"
-import sinon from "sinon"
 
 import { componentTesting } from "@/tests/utils.ts"
 
-import { moduleUtils, TimelineDisplay } from "../Timeline.tsx"
+import { deps, TimelineDisplay } from "../Timeline.tsx"
 
 function Wrapper() {
   const errorText = useSignal("")
@@ -41,23 +41,31 @@ Deno.test("instantiates the timeline object", async () => {
   globalThis.document.head.appendChild(legendStyle)
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(new Response()))
-  const fakeTimeline = sinon.createStubInstance(Timeline)
-  const fakeTimelineCtor = sinon.stub(moduleUtils, "newTimeline").returns(fakeTimeline)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(new Response()))
+  using fakeTimeline = stub(deps, "Timeline", () => ({
+    setData() {},
+    draw() {},
+    free() {},
+    [Symbol.dispose]() {},
+  } satisfies Timeline))
 
   const { findByLabelText } = render(<Wrapper />)
 
   const canvas = await findByLabelText("status timeline") as HTMLCanvasElement
 
   await waitFor(() => {
-    sinon.assert.calledOnceWithExactly(fakeTimelineCtor, canvas, {
-      fontFamily: '"some font for testing"',
-      palette: ["blue", "red"],
-      opacity: 0.7,
-      xIntervalMinutes: 61,
-      xOffsetMinutes: 45,
-      emphasisLabels: ["firstLabel", "secondLabel"],
-    })
+    assertSpyCalls(fakeTimeline, 1)
+    assertSpyCallArgs(fakeTimeline, 0, [
+      canvas,
+      {
+        fontFamily: '"some font for testing"',
+        palette: ["blue", "red"],
+        opacity: 0.7,
+        xIntervalMinutes: 61,
+        xOffsetMinutes: 45,
+        emphasisLabels: ["firstLabel", "secondLabel"],
+      },
+    ])
   })
 })
 
@@ -65,9 +73,13 @@ Deno.test("shows fetch error", async () => {
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").rejects("fetch error for tests")
-  const fakeTimeline = sinon.createStubInstance(Timeline)
-  sinon.stub(moduleUtils, "newTimeline").returns(fakeTimeline)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.reject("fetch error for tests"))
+  using _fakeTimeline = stub(deps, "Timeline", () => ({
+    setData() {},
+    draw() {},
+    free() {},
+    [Symbol.dispose]() {},
+  } satisfies Timeline))
 
   const { getByLabelText, getByTestId } = render(<Wrapper />)
 
@@ -81,11 +93,17 @@ Deno.test("shows HTTP error", async () => {
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() =>
-    Promise.resolve(new Response(null, { status: 500 }))
+  using _fakeFetch = stub(
+    globalThis,
+    "fetch",
+    () => Promise.resolve(new Response(null, { status: 500 })),
   )
-  const fakeTimeline = sinon.createStubInstance(Timeline)
-  sinon.stub(moduleUtils, "newTimeline").returns(fakeTimeline)
+  using _fakeTimeline = stub(deps, "Timeline", () => ({
+    setData() {},
+    draw() {},
+    free() {},
+    [Symbol.dispose]() {},
+  } satisfies Timeline))
 
   const { findByText, getByLabelText } = render(<Wrapper />)
 
@@ -98,10 +116,16 @@ Deno.test("shows setData error", async () => {
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(new Response()))
-  const fakeTimeline = sinon.createStubInstance(Timeline)
-  fakeTimeline.setData.throws("setData error for tests")
-  sinon.stub(moduleUtils, "newTimeline").returns(fakeTimeline)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(new Response()))
+  const fakeDraw = spy()
+  using _fakeTimeline = stub(deps, "Timeline", () => ({
+    setData: spy(() => {
+      throw new Error("setData error for tests")
+    }),
+    draw: fakeDraw,
+    free() {},
+    [Symbol.dispose]() {},
+  } satisfies Timeline))
 
   const { findByText, getByLabelText } = render(<Wrapper />)
 
@@ -109,17 +133,22 @@ Deno.test("shows setData error", async () => {
 
   assert(getByLabelText("status timeline").classList.contains("skeleton"))
   // Check that draw method is not called if we have a setData error.
-  sinon.assert.notCalled(fakeTimeline.draw)
+  assertSpyCalls(fakeDraw, 0)
 })
 
 Deno.test("shows draw error", async () => {
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(new Response()))
-  const fakeTimeline = sinon.createStubInstance(Timeline)
-  fakeTimeline.draw.throws("draw error for tests")
-  sinon.stub(moduleUtils, "newTimeline").returns(fakeTimeline)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(new Response()))
+  using _fakeTimeline = stub(deps, "Timeline", () => ({
+    setData() {},
+    draw: spy(() => {
+      throw new Error("draw error for tests")
+    }),
+    free() {},
+    [Symbol.dispose]() {},
+  } satisfies Timeline))
 
   const { findByText, getByLabelText } = render(<Wrapper />)
 
@@ -134,32 +163,32 @@ Deno.test("calls setData function periodically", async () => {
   const body = new Uint8Array([0xde, 0xad, 0xbe, 0xef])
 
   using fakeTime = new FakeTime()
-  // Using `callsFake` instead of `resolves` is mandatory here, to get a new `Response` object
-  // each time `fetch` is called, and thus prevents reusing of the same `Response` object.
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(new Response(body)))
-  const fakeTimeline = sinon.createStubInstance(Timeline)
-  fakeTimeline
-    .setData
-    .onFirstCall()
-    .throws("first sentinel")
-    .onSecondCall()
-    .throws("second sentinel")
-    .onThirdCall()
-    .throws("third sentinel")
-  sinon.stub(moduleUtils, "newTimeline").returns(fakeTimeline)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(new Response(body)))
+  const fakeSetData = spy(
+    returnsNext(["first", "second", "third"].map((s) => new Error(`${s} sentinel`))),
+  )
+  using _fakeTimeline = stub(deps, "Timeline", () => ({
+    setData: fakeSetData,
+    draw() {},
+    free() {},
+    [Symbol.dispose]() {},
+  } satisfies Timeline))
 
   const { findByText } = render(<Wrapper />)
 
-  const errorDisplay = await findByText(/^first sentinel/)
+  const errorDisplay = await findByText(/first sentinel/)
 
   fakeTime.tick(10001)
   await waitFor(() => {
-    assertMatch(errorDisplay.innerText, /^second sentinel/)
+    assertMatch(errorDisplay.innerText, /second sentinel/)
   })
+
   fakeTime.tick(10001)
   await waitFor(() => {
-    assertMatch(errorDisplay.innerText, /^third sentinel/)
-    sinon.assert.alwaysCalledWithExactly(fakeTimeline.setData, body)
+    assertMatch(errorDisplay.innerText, /third sentinel/)
+    assertSpyCallArgs(fakeSetData, 0, [body])
+    assertSpyCallArgs(fakeSetData, 1, [body])
+    assertSpyCallArgs(fakeSetData, 2, [body])
   })
 })
 
@@ -167,10 +196,13 @@ Deno.test("clears error upon successful draw", async () => {
   await using _ctHandle = componentTesting()
 
   using fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(new Response()))
-  const fakeTimeline = sinon.createStubInstance(Timeline)
-  fakeTimeline.draw.onFirstCall().throws("an error")
-  sinon.stub(moduleUtils, "newTimeline").returns(fakeTimeline)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(new Response()))
+  using _fakeTimeline = stub(deps, "Timeline", () => ({
+    setData() {},
+    draw: spy(returnsNext([new Error("an error"), undefined])),
+    free() {},
+    [Symbol.dispose]() {},
+  } satisfies Timeline))
 
   const { findByText, getByLabelText } = render(<Wrapper />)
 
@@ -188,14 +220,31 @@ Deno.test("resizes canvas and redraws when window resizes", async () => {
   await using _ctHandle = componentTesting()
 
   using fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(new Response()))
-  const fakeTimeline = sinon.createStubInstance(Timeline)
-  fakeTimeline.draw.onFirstCall().throws("draw sentinel")
-  sinon.stub(moduleUtils, "newTimeline").returns(fakeTimeline)
-  const fakeResizeObserver = sinon.createStubInstance(ResizeObserver)
-  const fakeResizeObserverCtor = sinon.stub(globalThis, "ResizeObserver").returns(
-    fakeResizeObserver,
-  )
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(new Response()))
+  const fakeDraw = spy(returnsNext([new Error("draw sentinel")]))
+  using _fakeTimeline = stub(deps, "Timeline", () => ({
+    setData() {},
+    draw: fakeDraw,
+    free() {},
+    [Symbol.dispose]() {},
+  } satisfies Timeline))
+
+  let callback!: ResizeObserverCallback
+
+  class FakeResizeObserver implements ResizeObserver {
+    constructor(cb: ResizeObserverCallback) {
+      callback = cb
+    }
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+
+  Object.defineProperty(globalThis, "ResizeObserver", {
+    value: FakeResizeObserver,
+    configurable: true,
+    writable: true,
+  })
 
   const { findByLabelText, findByText } = render(<Wrapper />)
 
@@ -211,9 +260,9 @@ Deno.test("resizes canvas and redraws when window resizes", async () => {
     },
   ]
 
-  await findByText(/^draw sentinel/)
+  await findByText(/draw sentinel/)
 
-  fakeResizeObserverCtor.callArgWith(0, entries)
+  callback(entries, {} as ResizeObserver)
 
   fakeTime.tick(501)
 
@@ -221,7 +270,7 @@ Deno.test("resizes canvas and redraws when window resizes", async () => {
     // Default height is 768 with `happy-dom`.
     assertEquals(canvas.height, 192)
     assertEquals(canvas.width, 480)
-    sinon.assert.calledTwice(fakeTimeline.draw)
+    assertSpyCalls(fakeDraw, 2)
   })
 })
 
@@ -229,9 +278,13 @@ Deno.test("displays the legend", async () => {
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(new Response()))
-  const fakeTimeline = sinon.createStubInstance(Timeline)
-  sinon.stub(moduleUtils, "newTimeline").returns(fakeTimeline)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(new Response()))
+  using _fakeTimeline = stub(deps, "Timeline", () => ({
+    setData() {},
+    draw() {},
+    free() {},
+    [Symbol.dispose]() {},
+  } satisfies Timeline))
 
   const { findAllByText, findByLabelText } = render(<Wrapper />)
 
@@ -247,21 +300,26 @@ Deno.test("frees the timeline resources when unmounted", async () => {
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(new Response()))
-  const fakeTimeline = sinon.createStubInstance(Timeline)
-  sinon.stub(moduleUtils, "newTimeline").returns(fakeTimeline)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(new Response()))
+  const fakeFree = spy()
+  using _fakeTimeline = stub(deps, "Timeline", () => ({
+    setData() {},
+    draw() {},
+    free: fakeFree,
+    [Symbol.dispose]() {},
+  } satisfies Timeline))
 
   const { findByLabelText, unmount } = render(<Wrapper />)
 
   await findByLabelText("status timeline")
 
   await waitFor(() => {
-    sinon.assert.notCalled(fakeTimeline.free)
+    assertSpyCalls(fakeFree, 0)
   })
 
   unmount()
 
   await waitFor(() => {
-    sinon.assert.calledOnce(fakeTimeline.free)
+    assertSpyCalls(fakeFree, 1)
   })
 })

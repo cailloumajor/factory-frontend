@@ -66,7 +66,7 @@ fakeCentrifuge.emit("connected", { transport: "sse" })
 One file per commit, running `mise run test:unit` at each step. New tests use `@std/testing`
 directly.
 
-- [ ] **`Timeline.test.tsx`**: first, as it covers the trickiest cases (wasm and `ResizeObserver`).
+- [X] **`Timeline.test.tsx`**: first, as it covers the trickiest cases (wasm and `ResizeObserver`).
 - [ ] **`MachineDataLink.test.tsx`**: `Centrifuge` and `Subscription` instances, events sent with
       `emit`.
 - [ ] **`Metrics.test.tsx`**: `fetch` and `indirectImports` stubs, `resolvesNext` for successive
