@@ -6,11 +6,9 @@ import { useEffect, useRef } from "preact/hooks"
 
 import { poll, pollingHttp } from "@/utils/polling.ts"
 
-/** Utilities used by this module, exported to allow mocking for tests. */
-export const moduleUtils = {
-  newTimeline(...args: ConstructorParameters<typeof Timeline>) {
-    return new Timeline(...args)
-  },
+// Add a level of import indirection to allow stubbing in tests.
+export const deps = {
+  Timeline,
 }
 
 interface LegendItem {
@@ -53,7 +51,7 @@ export function TimelineDisplay(props: TimelineProps) {
       return getComputedStyle(el).backgroundColor
     })
     const { xIntervalMinutes, xOffsetMinutes, emphasisLabels } = props
-    const timeline = moduleUtils.newTimeline(
+    const timeline = new deps.Timeline(
       canvasRef.current,
       {
         fontFamily,

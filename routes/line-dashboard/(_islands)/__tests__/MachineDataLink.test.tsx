@@ -1,14 +1,14 @@
 import { mdiHelp, mdiLinkOff, mdiSwapHorizontal } from "@mdi/js"
 import { useComputed, useSignal } from "@preact/signals"
 import { assert, assertEquals } from "@std/assert"
+import { assertSpyCallArgs, assertSpyCalls, stub } from "@std/testing/mock"
 import { FakeTime } from "@std/testing/time"
 import { render, waitFor } from "@testing-library/preact"
 import { Centrifuge, Subscription, type TransportEndpoint } from "centrifuge"
-import sinon from "sinon"
 
 import { componentTesting } from "@/tests/utils.ts"
 
-import { createMachineData, LinkStatus, MachineDataLink, moduleUtils } from "../MachineDataLink.tsx"
+import { createMachineData, deps, LinkStatus, MachineDataLink } from "../MachineDataLink.tsx"
 
 function Wrapper() {
   const machineData = createMachineData()
@@ -58,10 +58,13 @@ function assertStatusIcon(icon: HTMLElement, expected: LinkStatus) {
 Deno.test("instantiates Centrifuge", async () => {
   await using _ctHandle = componentTesting()
 
-  const fakeCentrifugo = sinon.createStubInstance(Centrifuge, {
-    newSubscription: sinon.createStubInstance(Subscription),
-  })
-  const fakeCentrifugoCtor = sinon.stub(moduleUtils, "newCentrifuge").returns(fakeCentrifugo)
+  const fakeSubscription: Subscription = Object.create(Subscription.prototype)
+  stub(fakeSubscription, "subscribe")
+  const fakeCentrifuge: Centrifuge = Object.create(Centrifuge.prototype)
+  stub(fakeCentrifuge, "newSubscription", () => fakeSubscription)
+  stub(fakeCentrifuge, "connect")
+  stub(fakeCentrifuge, "disconnect")
+  using fakeCentrifugeCtor = stub(deps, "Centrifuge", () => fakeCentrifuge)
 
   render(<Wrapper />)
 
@@ -77,60 +80,71 @@ Deno.test("instantiates Centrifuge", async () => {
   ]
 
   await waitFor(() => {
-    sinon.assert.calledOnceWithExactly(fakeCentrifugoCtor, expectedEndpoints, {
-      name: "Frontend (fake-partner)",
-      debug: true,
-      emulationEndpoint: "http://testing.com/fake-path/emulation",
-      maxReconnectDelay: 5000,
-    })
+    assertSpyCalls(fakeCentrifugeCtor, 1)
+    assertSpyCallArgs(fakeCentrifugeCtor, 0, [
+      expectedEndpoints,
+      {
+        name: "Frontend (fake-partner)",
+        debug: true,
+        emulationEndpoint: "http://testing.com/fake-path/emulation",
+        maxReconnectDelay: 5000,
+      },
+    ])
   })
 })
 
 Deno.test("connects Centrifuge", async () => {
   await using _ctHandle = componentTesting()
 
-  const fakeCentrifugo = sinon.createStubInstance(Centrifuge, {
-    newSubscription: sinon.createStubInstance(Subscription),
-  })
-  sinon.stub(moduleUtils, "newCentrifuge").returns(fakeCentrifugo)
+  const fakeSubscription: Subscription = Object.create(Subscription.prototype)
+  stub(fakeSubscription, "subscribe")
+  const fakeCentrifuge: Centrifuge = Object.create(Centrifuge.prototype)
+  stub(fakeCentrifuge, "newSubscription", () => fakeSubscription)
+  const fakeConnect = stub(fakeCentrifuge, "connect")
+  stub(fakeCentrifuge, "disconnect")
+  using _fakeCentrifugeCtor = stub(deps, "Centrifuge", () => fakeCentrifuge)
 
   render(<Wrapper />)
 
   await waitFor(() => {
-    sinon.assert.calledOnce(fakeCentrifugo.connect)
+    assertSpyCalls(fakeConnect, 1)
   })
 })
 
 Deno.test("disconnects Centrifuge when unmounted", async () => {
   await using _ctHandle = componentTesting()
 
-  const fakeCentrifugo = sinon.createStubInstance(Centrifuge, {
-    newSubscription: sinon.createStubInstance(Subscription),
-  })
-  sinon.stub(moduleUtils, "newCentrifuge").returns(fakeCentrifugo)
+  const fakeSubscription: Subscription = Object.create(Subscription.prototype)
+  stub(fakeSubscription, "subscribe")
+  const fakeCentrifuge: Centrifuge = Object.create(Centrifuge.prototype)
+  stub(fakeCentrifuge, "newSubscription", () => fakeSubscription)
+  stub(fakeCentrifuge, "connect")
+  const fakeDisconnect = stub(fakeCentrifuge, "disconnect")
+  using _fakeCentrifugeCtor = stub(deps, "Centrifuge", () => fakeCentrifuge)
 
   const { unmount } = render(<Wrapper />)
 
   await waitFor(() => {
-    sinon.assert.notCalled(fakeCentrifugo.disconnect)
+    assertSpyCalls(fakeDisconnect, 0)
   })
 
   unmount()
 
   await waitFor(() => {
-    sinon.assert.calledOnce(fakeCentrifugo.disconnect)
+    assertSpyCalls(fakeDisconnect, 1)
   })
 })
 
 Deno.test("changes Centrifugo link status upon connection and disconnection", async () => {
   await using _ctHandle = componentTesting()
 
-  const fakeCentrifugo = sinon.createStubInstance(Centrifuge, {
-    newSubscription: sinon.createStubInstance(Subscription),
-  })
-  const onConnected = fakeCentrifugo.on.withArgs("connected")
-  const onDisconnected = fakeCentrifugo.on.withArgs("disconnected")
-  sinon.stub(moduleUtils, "newCentrifuge").returns(fakeCentrifugo)
+  const fakeSubscription: Subscription = Object.create(Subscription.prototype)
+  stub(fakeSubscription, "subscribe")
+  const fakeCentrifuge: Centrifuge = Object.create(Centrifuge.prototype)
+  stub(fakeCentrifuge, "newSubscription", () => fakeSubscription)
+  stub(fakeCentrifuge, "connect")
+  stub(fakeCentrifuge, "disconnect")
+  using _fakeCentrifugeCtor = stub(deps, "Centrifuge", () => fakeCentrifuge)
 
   const { getByTestId } = render(<Wrapper />)
 
@@ -143,7 +157,7 @@ Deno.test("changes Centrifugo link status upon connection and disconnection", as
     assertEquals(centrifugoTransport.innerText, "")
   })
 
-  onConnected.callArgWith(1, { transport: "sse" })
+  fakeCentrifuge.emit("connected", { client: "", transport: "sse" })
 
   await waitFor(() => {
     assertStatusIcon(centrifugoStatus, LinkStatus.Up)
@@ -152,14 +166,14 @@ Deno.test("changes Centrifugo link status upon connection and disconnection", as
     assert(centrifugoTransport.classList.contains("text-warning"))
   })
 
-  onConnected.callArgWith(1, { transport: "websocket" })
+  fakeCentrifuge.emit("connected", { client: "", transport: "websocket" })
 
   await waitFor(() => {
     assertEquals(centrifugoTransport.innerText, "(WS)")
     assert(centrifugoTransport.classList.contains("text-success"))
   })
 
-  onDisconnected.callArg(1)
+  fakeCentrifuge.emit("disconnected", { code: 0, reason: "" })
 
   await waitFor(() => {
     assertStatusIcon(centrifugoStatus, LinkStatus.Down)
@@ -171,32 +185,33 @@ Deno.test("changes Centrifugo link status upon connection and disconnection", as
 Deno.test("sets an error message ans shows disconnected on Centrifuge error", async () => {
   await using _ctHandle = componentTesting()
 
-  const fakeCentrifugo = sinon.createStubInstance(Centrifuge, {
-    newSubscription: sinon.createStubInstance(Subscription),
-  })
-  const onError = fakeCentrifugo.on.withArgs("error")
-  const onConnected = fakeCentrifugo.on.withArgs("connected")
-  sinon.stub(moduleUtils, "newCentrifuge").returns(fakeCentrifugo)
+  const fakeSubscription: Subscription = Object.create(Subscription.prototype)
+  stub(fakeSubscription, "subscribe")
+  const fakeCentrifuge: Centrifuge = Object.create(Centrifuge.prototype)
+  stub(fakeCentrifuge, "newSubscription", () => fakeSubscription)
+  stub(fakeCentrifuge, "connect")
+  stub(fakeCentrifuge, "disconnect")
+  using _fakeCentrifugeCtor = stub(deps, "Centrifuge", () => fakeCentrifuge)
 
   const { getByTestId } = render(<Wrapper />)
 
   const centrifugoStatus = getByTestId("centrifugo-status-icon")
   const errorText = getByTestId("error-text")
 
-  onConnected.callArgWith(1, { transport: "" })
+  fakeCentrifuge.emit("connected", { client: "", transport: "" })
 
   await waitFor(() => {
     assertStatusIcon(centrifugoStatus, LinkStatus.Up)
   })
 
-  onError.callArgWith(1, { type: "error-type", error: new Error("fake-error") })
+  fakeCentrifuge.emit("error", { type: "error-type", error: { code: 0, message: "fake-error" } })
 
   await waitFor(() => {
     assertStatusIcon(centrifugoStatus, LinkStatus.Down)
     assertEquals(errorText.innerText, "Centrifuge error (error-type): fake-error")
   })
 
-  onConnected.callArgWith(1, { transport: "" })
+  fakeCentrifuge.emit("connected", { client: "", transport: "" })
 
   await waitFor(() => {
     assertStatusIcon(centrifugoStatus, LinkStatus.Up)
@@ -207,29 +222,33 @@ Deno.test("sets an error message ans shows disconnected on Centrifuge error", as
 Deno.test("subscribes to Centrifuge data change", async () => {
   await using _ctHandle = componentTesting()
 
-  const fakeSubscription = sinon.createStubInstance(Subscription)
-  const fakeCentrifugo = sinon.createStubInstance(Centrifuge, {
-    newSubscription: fakeSubscription,
-  })
-  sinon.stub(moduleUtils, "newCentrifuge").returns(fakeCentrifugo)
+  const fakeSubscription: Subscription = Object.create(Subscription.prototype)
+  const fakeSubscribe = stub(fakeSubscription, "subscribe")
+  const fakeCentrifuge: Centrifuge = Object.create(Centrifuge.prototype)
+  const fakeNewSubscription = stub(fakeCentrifuge, "newSubscription", () => fakeSubscription)
+  stub(fakeCentrifuge, "connect")
+  stub(fakeCentrifuge, "disconnect")
+  using _fakeCentrifugeCtor = stub(deps, "Centrifuge", () => fakeCentrifuge)
 
   render(<Wrapper />)
 
   await waitFor(() => {
-    sinon.assert.calledOnceWithExactly(fakeCentrifugo.newSubscription, "fake-ns:fake-partner")
-    sinon.assert.calledOnce(fakeSubscription.subscribe)
+    assertSpyCalls(fakeNewSubscription, 1)
+    assertSpyCallArgs(fakeNewSubscription, 0, ["fake-ns:fake-partner"])
+    assertSpyCalls(fakeSubscribe, 1)
   })
 })
 
 Deno.test("updates the data upon successful subscription", async () => {
   await using _ctHandle = componentTesting()
 
-  const fakeSubscription = sinon.createStubInstance(Subscription)
-  const onSubscribed = fakeSubscription.on.withArgs("subscribed")
-  const fakeCentrifugo = sinon.createStubInstance(Centrifuge, {
-    newSubscription: fakeSubscription,
-  })
-  sinon.stub(moduleUtils, "newCentrifuge").returns(fakeCentrifugo)
+  const fakeSubscription: Subscription = Object.create(Subscription.prototype)
+  stub(fakeSubscription, "subscribe")
+  const fakeCentrifuge: Centrifuge = Object.create(Centrifuge.prototype)
+  stub(fakeCentrifuge, "newSubscription", () => fakeSubscription)
+  stub(fakeCentrifuge, "connect")
+  stub(fakeCentrifuge, "disconnect")
+  using _fakeCentrifugeCtor = stub(deps, "Centrifuge", () => fakeCentrifuge)
 
   const { getByTestId } = render(<Wrapper />)
 
@@ -247,7 +266,13 @@ Deno.test("updates the data upon successful subscription", async () => {
     assertEquals(partRefTs.innerText, "")
   })
 
-  onSubscribed.callArgWith(1, {
+  fakeSubscription.emit("subscribed", {
+    channel: "",
+    recoverable: false,
+    positioned: false,
+    wasRecovering: false,
+    recovered: false,
+    hasRecoveredPublications: false,
     data: {
       val: {
         scrapParts: 42,
@@ -273,25 +298,36 @@ Deno.test("updates the data upon successful subscription", async () => {
 Deno.test("sets an error message on subscription error", async () => {
   await using _ctHandle = componentTesting()
 
-  const fakeSubscription = sinon.createStubInstance(Subscription)
-  const onError = fakeSubscription.on.withArgs("error")
-  const onSubscribed = fakeSubscription.on.withArgs("subscribed")
-  const fakeCentrifugo = sinon.createStubInstance(Centrifuge, {
-    newSubscription: fakeSubscription,
-  })
-  sinon.stub(moduleUtils, "newCentrifuge").returns(fakeCentrifugo)
+  const fakeSubscription: Subscription = Object.create(Subscription.prototype)
+  stub(fakeSubscription, "subscribe")
+  const fakeCentrifuge: Centrifuge = Object.create(Centrifuge.prototype)
+  stub(fakeCentrifuge, "newSubscription", () => fakeSubscription)
+  stub(fakeCentrifuge, "connect")
+  stub(fakeCentrifuge, "disconnect")
+  using _fakeCentrifugeCtor = stub(deps, "Centrifuge", () => fakeCentrifuge)
 
   const { getByTestId } = render(<Wrapper />)
 
   const errorText = getByTestId("error-text")
 
-  onError.callArgWith(1, { type: "error-type", error: new Error("fake-error") })
-
-  await waitFor(() => {
-    assertEquals(errorText.innerText, "Centrifuge subscription error (error-type): fake-error")
+  fakeSubscription.emit("error", {
+    channel: "",
+    type: "subscribe",
+    error: { code: 0, message: "fake-error" },
   })
 
-  onSubscribed.callArgWith(1, {})
+  await waitFor(() => {
+    assertEquals(errorText.innerText, "Centrifuge subscription error (subscribe): fake-error")
+  })
+
+  fakeSubscription.emit("subscribed", {
+    channel: "",
+    recoverable: false,
+    positioned: false,
+    wasRecovering: false,
+    recovered: false,
+    hasRecoveredPublications: false,
+  })
 
   await waitFor(() => {
     assertEquals(errorText.innerText, "")
@@ -303,28 +339,28 @@ Deno.test("changes PLC link status and data link signal according to events", as
 
   using fakeTime = new FakeTime()
 
-  const fakeSubscription = sinon.createStubInstance(Subscription)
-  const onPublication = fakeSubscription.on.withArgs("publication")
-  const fakeCentrifugo = sinon.createStubInstance(Centrifuge, {
-    newSubscription: fakeSubscription,
-  })
-  const onConnected = fakeCentrifugo.on.withArgs("connected")
-  const onDisconnected = fakeCentrifugo.on.withArgs("disconnected")
-  sinon.stub(moduleUtils, "newCentrifuge").returns(fakeCentrifugo)
+  const fakeSubscription: Subscription = Object.create(Subscription.prototype)
+  stub(fakeSubscription, "subscribe")
+  const fakeCentrifuge: Centrifuge = Object.create(Centrifuge.prototype)
+  stub(fakeCentrifuge, "newSubscription", () => fakeSubscription)
+  stub(fakeCentrifuge, "connect")
+  stub(fakeCentrifuge, "disconnect")
+  using _fakeCentrifugeCtor = stub(deps, "Centrifuge", () => fakeCentrifuge)
 
   const { getByTestId } = render(<Wrapper />)
 
   const plcStatus = getByTestId("plc-status-icon")
   const dataValid = getByTestId("data-valid")
 
-  onConnected.callArgWith(1, { transport: "" })
+  fakeCentrifuge.emit("connected", { client: "", transport: "" })
 
   await waitFor(() => {
     assertStatusIcon(plcStatus, LinkStatus.Down)
     assertEquals(dataValid.innerText, "no")
   })
 
-  onPublication.callArgWith(1, {
+  fakeSubscription.emit("publication", {
+    channel: "",
     data: {
       val: {
         goodParts: 42,
@@ -344,7 +380,7 @@ Deno.test("changes PLC link status and data link signal according to events", as
     assertEquals(dataValid.innerText, "no")
   })
 
-  onDisconnected.callArg(1)
+  fakeCentrifuge.emit("disconnected", { code: 0, reason: "" })
 
   await waitFor(() => {
     assertStatusIcon(plcStatus, LinkStatus.Unknown)
@@ -355,12 +391,13 @@ Deno.test("changes PLC link status and data link signal according to events", as
 Deno.test("updates the data upon Centrifugo publication", async () => {
   await using _ctHandle = componentTesting()
 
-  const fakeSubscription = sinon.createStubInstance(Subscription)
-  const onPublication = fakeSubscription.on.withArgs("publication")
-  const fakeCentrifugo = sinon.createStubInstance(Centrifuge, {
-    newSubscription: fakeSubscription,
-  })
-  sinon.stub(moduleUtils, "newCentrifuge").returns(fakeCentrifugo)
+  const fakeSubscription: Subscription = Object.create(Subscription.prototype)
+  stub(fakeSubscription, "subscribe")
+  const fakeCentrifuge: Centrifuge = Object.create(Centrifuge.prototype)
+  stub(fakeCentrifuge, "newSubscription", () => fakeSubscription)
+  stub(fakeCentrifuge, "connect")
+  stub(fakeCentrifuge, "disconnect")
+  using _fakeCentrifugeCtor = stub(deps, "Centrifuge", () => fakeCentrifuge)
 
   const { getByTestId } = render(<Wrapper />)
 
@@ -376,7 +413,8 @@ Deno.test("updates the data upon Centrifugo publication", async () => {
     assertEquals(partRefTs.innerText, "")
   })
 
-  onPublication.callArgWith(1, {
+  fakeSubscription.emit("publication", {
+    channel: "",
     data: {
       val: {
         scrapParts: 651,
