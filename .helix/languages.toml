@@ -9,6 +9,12 @@ roots = ["deno.json", "deno.jsonc", "package.json"]
 language-servers = ["deno-lsp"]
 
 [[language]]
+name = "markdown"
+auto-format = true
+language-servers = ["marksman", "rumdl", "mpls"]
+formatter = { command = "rumdl", args = ["check", "--fix", "--stdin"] }
+
+[[language]]
 name = "pkl"
 auto-format = true
 
@@ -29,6 +35,14 @@ command = "deno"
 args = ["lsp"]
 config.deno.enable = true
 
+[language-server.mpls]
+command = "mpls"
+args = ["--enable-emoji", "--full-sync"]
+
 [language-server.pkl-lsp]
 command = "pkl-lsp"
 args = ["--stdio"]
+
+[language-server.rumdl]
+command = "rumdl"
+args = ["server"]
