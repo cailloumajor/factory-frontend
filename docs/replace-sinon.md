@@ -69,7 +69,7 @@ directly.
 - [X] **`Timeline.test.tsx`**: first, as it covers the trickiest cases (wasm and `ResizeObserver`).
 - [X] **`MachineDataLink.test.tsx`**: `Centrifuge` and `Subscription` instances, events sent with
       `emit`.
-- [ ] **`Metrics.test.tsx`**: `fetch` and `indirectImports` stubs, `resolvesNext` for successive
+- [X] **`Metrics.test.tsx`**: `fetch` and `indirectImports` stubs, `resolvesNext` for successive
       responses.
 - [ ] **`ScanListener.test.tsx`**: `FakeTime` instead of `useFakeTimers`, spies on
       `addEventListener` and `removeEventListener`.

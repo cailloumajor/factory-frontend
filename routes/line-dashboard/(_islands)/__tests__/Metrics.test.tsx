@@ -1,15 +1,15 @@
 import { signal, useSignal } from "@preact/signals"
 import { assertEquals, assertInstanceOf } from "@std/assert"
+import { assertSpyCalls, resolvesNext, stub } from "@std/testing/mock"
 import { FakeTime } from "@std/testing/time"
 import { render, waitFor } from "@testing-library/preact"
-import sinon from "sinon"
 
 import { componentTesting } from "@/tests/utils.ts"
 
 import { createDashboardConfig, type DashboardConfig } from "../ConfigSync.tsx"
 import { createMachineData, type MachineData } from "../MachineDataLink.tsx"
 import type { Metric } from "../Metric.tsx"
-import { indirectImports, Metrics } from "../Metrics.tsx"
+import { deps, Metrics } from "../Metrics.tsx"
 
 function MetricStub(props: Parameters<typeof Metric>[0]) {
   return (
@@ -67,9 +67,9 @@ Deno.test("applies loading state to machine data metrics", async () => {
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(Response.json(42)))
-  sinon.stub(indirectImports, "Metric").callsFake(MetricStub)
-  sinon.stub(indirectImports, "StatusCard").callsFake(StatusCardStub)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(Response.json(42)))
+  using _fakeMetric = stub(deps, "Metric", MetricStub)
+  using _fakeStatusCard = stub(deps, "StatusCard", StatusCardStub)
 
   const config = createDashboardConfig()
   const machineData = createMachineData()
@@ -98,9 +98,9 @@ Deno.test("applies loading state to config API metrics on error", async () => {
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(Response.json(42)))
-  sinon.stub(indirectImports, "Metric").callsFake(MetricStub)
-  sinon.stub(indirectImports, "StatusCard").callsFake(StatusCardStub)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(Response.json(42)))
+  using _fakeMetric = stub(deps, "Metric", MetricStub)
+  using _fakeStatusCard = stub(deps, "StatusCard", StatusCardStub)
 
   const config = createDashboardConfig()
   const machineData = createMachineData()
@@ -131,9 +131,9 @@ Deno.test("renders good cycle time", async () => {
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(Response.json(42)))
-  sinon.stub(indirectImports, "Metric").callsFake(MetricStub)
-  sinon.stub(indirectImports, "StatusCard").callsFake(StatusCardStub)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(Response.json(42)))
+  using _fakeMetric = stub(deps, "Metric", MetricStub)
+  using _fakeStatusCard = stub(deps, "StatusCard", StatusCardStub)
 
   const config = createDashboardConfig()
   const machineData = createMachineData()
@@ -162,9 +162,9 @@ Deno.test("renders warning cycle time", async () => {
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(Response.json(42)))
-  sinon.stub(indirectImports, "Metric").callsFake(MetricStub)
-  sinon.stub(indirectImports, "StatusCard").callsFake(StatusCardStub)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(Response.json(42)))
+  using _fakeMetric = stub(deps, "Metric", MetricStub)
+  using _fakeStatusCard = stub(deps, "StatusCard", StatusCardStub)
 
   const config = createDashboardConfig()
   const machineData = createMachineData()
@@ -193,9 +193,9 @@ Deno.test("renders bad cycle time", async () => {
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(Response.json(42)))
-  sinon.stub(indirectImports, "Metric").callsFake(MetricStub)
-  sinon.stub(indirectImports, "StatusCard").callsFake(StatusCardStub)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(Response.json(42)))
+  using _fakeMetric = stub(deps, "Metric", MetricStub)
+  using _fakeStatusCard = stub(deps, "StatusCard", StatusCardStub)
 
   const config = createDashboardConfig()
   const machineData = createMachineData()
@@ -224,12 +224,14 @@ Deno.test("renders relevant metrics in localized format", async () => {
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(Response.json(54)))
-  sinon.stub(indirectImports, "usePreferredLanguages").returns(
-    signal(["fr", ...navigator.languages]),
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(Response.json(54)))
+  using _fakeUsePreferredLanguages = stub(
+    deps,
+    "usePreferredLanguages",
+    () => signal(["fr", ...navigator.languages]),
   )
-  sinon.stub(indirectImports, "Metric").callsFake(MetricStub)
-  sinon.stub(indirectImports, "StatusCard").callsFake(StatusCardStub)
+  using _fakeMetric = stub(deps, "Metric", MetricStub)
+  using _fakeStatusCard = stub(deps, "StatusCard", StatusCardStub)
 
   const config = createDashboardConfig()
   const machineData = createMachineData()
@@ -258,9 +260,9 @@ Deno.test("renders zero scrap part", async () => {
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(Response.json(42)))
-  sinon.stub(indirectImports, "Metric").callsFake(MetricStub)
-  sinon.stub(indirectImports, "StatusCard").callsFake(StatusCardStub)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(Response.json(42)))
+  using _fakeMetric = stub(deps, "Metric", MetricStub)
+  using _fakeStatusCard = stub(deps, "StatusCard", StatusCardStub)
 
   const config = createDashboardConfig()
   const machineData = createMachineData()
@@ -286,9 +288,9 @@ Deno.test("renders at least one scrap parts", async () => {
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.resolve(Response.json(42)))
-  sinon.stub(indirectImports, "Metric").callsFake(MetricStub)
-  sinon.stub(indirectImports, "StatusCard").callsFake(StatusCardStub)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.resolve(Response.json(42)))
+  using _fakeMetric = stub(deps, "Metric", MetricStub)
+  using _fakeStatusCard = stub(deps, "StatusCard", StatusCardStub)
 
   const config = createDashboardConfig()
   const machineData = createMachineData()
@@ -316,16 +318,13 @@ Deno.test("renders and updates the performance metric", async () => {
   await using _ctHandle = componentTesting()
 
   using fakeTime = new FakeTime()
-  const fakeFetch = sinon
-    .stub(globalThis, "fetch")
-    .onFirstCall()
-    .resolves(Response.json(63.0))
-    .onSecondCall()
-    .resolves(Response.json(63.1))
-    .onThirdCall()
-    .resolves(Response.json(70.1))
-  sinon.stub(indirectImports, "Metric").callsFake(MetricStub)
-  sinon.stub(indirectImports, "StatusCard").callsFake(StatusCardStub)
+  using fakeFetch = stub(
+    globalThis,
+    "fetch",
+    resolvesNext([Response.json(63.0), Response.json(63.1), Response.json(70.1)]),
+  )
+  using _fakeMetric = stub(deps, "Metric", MetricStub)
+  using _fakeStatusCard = stub(deps, "StatusCard", StatusCardStub)
 
   const config = createDashboardConfig()
   const machineData = createMachineData()
@@ -362,8 +361,9 @@ Deno.test("renders and updates the performance metric", async () => {
     assertEquals(performanceColorEl.innerText, "text-success")
   })
 
-  sinon.assert.callCount(fakeFetch, 3)
-  for (const [request] of fakeFetch.args) {
+  assertSpyCalls(fakeFetch, 3)
+  for (const call of fakeFetch.calls) {
+    const [request] = call.args
     assertInstanceOf(request, Request)
     assertEquals(new URL(request.url).pathname, "/fake-performance-api")
     // This is the value implemented by `happy-dom`.
@@ -375,9 +375,9 @@ Deno.test("applies loading state to performance metric on fetch error", async ()
   await using _ctHandle = componentTesting()
 
   using _fakeTime = new FakeTime()
-  sinon.stub(globalThis, "fetch").callsFake(() => Promise.reject("fake error for tests"))
-  sinon.stub(indirectImports, "Metric").callsFake(MetricStub)
-  sinon.stub(indirectImports, "StatusCard").callsFake(StatusCardStub)
+  using _fakeFetch = stub(globalThis, "fetch", () => Promise.reject("fake error for tests"))
+  using _fakeMetric = stub(deps, "Metric", MetricStub)
+  using _fakeStatusCard = stub(deps, "StatusCard", StatusCardStub)
 
   const config = createDashboardConfig()
   const machineData = createMachineData()

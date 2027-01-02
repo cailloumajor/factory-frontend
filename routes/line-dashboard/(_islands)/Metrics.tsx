@@ -17,7 +17,7 @@ import { Metric } from "./Metric.tsx"
 import { StatusCard, type StatusTexts } from "./StatusCard.tsx"
 
 // Add a level of import indirection to allow stubbing in tests.
-export const indirectImports = {
+export const deps = {
   usePreferredLanguages,
   Metric,
   StatusCard,
@@ -54,7 +54,7 @@ interface MetricsProps {
 
 /** Renders the dashboard metrics. */
 export function Metrics(props: MetricsProps) {
-  const { usePreferredLanguages, Metric, StatusCard } = indirectImports
+  const { usePreferredLanguages, Metric, StatusCard } = deps
 
   const languages = usePreferredLanguages()
 
